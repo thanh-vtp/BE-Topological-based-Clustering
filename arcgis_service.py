@@ -21,7 +21,7 @@ def fetch_data_from_arcgis() -> pd.DataFrame:
         return pd.DataFrame()
         
     params = {
-        "where": "1=1",
+        "where": "status = 'active' OR status = 'fake'",
         "outFields": "*",
         "returnGeometry": "true",
         "outSR": "4326",

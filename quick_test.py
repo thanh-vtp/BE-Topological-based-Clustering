@@ -32,8 +32,8 @@ for col in df.columns:
     if col not in display_cols and len(display_cols) < 5:
         display_cols.append(col)
 
-# Hiển thị 10 records đầu tiên với Markdown format
-df_display = df[display_cols].head(10)
+# Hiển thị 30 records đầu tiên với Markdown format
+df_display = df[display_cols].head(30)
 table_output = tabulate(df_display, headers='keys', tablefmt='pipe', showindex=False)
 
 # In ra console
