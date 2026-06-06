@@ -307,20 +307,39 @@ def create_cluster_polygons(df: pd.DataFrame) -> List[Dict[str, Any]]:
         centroid_lng = float(cluster_points[:, 0].mean())
         centroid_lat = float(cluster_points[:, 1].mean())
         
-        # Tính radius (bán kính tính bằng mét)
-        # Radius = khoảng cách xa nhất từ centroid đến các điểm trong cluster
-        max_distance = 0.0
+        # Tính tất cả khoảng cách từ centroid đến các điểm
+        distances = []
         for point in cluster_points:
             distance = haversine_distance(centroid_lng, centroid_lat, point[0], point[1])
-            if distance > max_distance:
-                max_distance = distance
+            distances.append(distance)
         
-        radius_m = float(max_distance)
+        # Tính các loại radius khác nhau
+        max_distance = max(distances) if distances else 0.0
+        avg_distance = sum(distances) / len(distances) if distances else 0.0
+        
+        # Display radius: để hiển thị Circle hotspot (đẹp, gọn)
+        # Dùng percentile 80% hoặc average * 1.5 (tùy nào nhỏ hơn)
+        p80_distance = float(np.percentile(distances, 80)) if distances else 0.0
+        avg_x_1_5 = avg_distance * 1.5
+        display_radius_m = min(p80_distance, avg_x_1_5)
+        
+        # Impact radius: để route avoidance (bao phủ toàn bộ cluster)
+        # Dùng max distance
+        impact_radius_m = float(max_distance)
+        
+        # Nếu display radius quá nhỏ, dùng min 50m
+        if display_radius_m < 50.0:
+            display_radius_m = 50.0
+        
+        # Nếu impact radius quá nhỏ, dùng min 100m
+        if impact_radius_m < 100.0:
+            impact_radius_m = 100.0
         
         # Tính area (diện tích circle, đơn vị: km²)
+        # Dùng display_radius_m cho density calculation
         # QUAN TRỌNG: Thêm ngưỡng tối thiểu để tránh density bùng nổ
         min_radius_m = 50.0  # Tối thiểu 50m
-        effective_radius_m = max(radius_m, min_radius_m)
+        effective_radius_m = max(display_radius_m, min_radius_m)
         area_km2 = (pi * effective_radius_m * effective_radius_m) / 1_000_000
         
         # Tính density (mật độ: incidents/km²)
@@ -328,7 +347,8 @@ def create_cluster_polygons(df: pd.DataFrame) -> List[Dict[str, Any]]:
         density = incident_count / area_km2 if area_km2 > 0 else 0.0
         
         # Tính severity (mức độ nghiêm trọng) - ưu tiên incident_count
-        severity = calculate_severity(incident_count, density, radius_m)
+        # Dùng impact_radius_m để đánh giá cluster có quá rộng không
+        severity = calculate_severity(incident_count, density, impact_radius_m)
         
         # Tính bounding box
         min_lng = float(cluster_points[:, 0].min())
@@ -400,12 +420,14 @@ def create_cluster_polygons(df: pd.DataFrame) -> List[Dict[str, Any]]:
                 "lat": centroid_lat,
                 "lng": centroid_lng
             },
-            "radius_m": radius_m,
+            "display_radius_m": round(display_radius_m, 2),  # Cho visualization (Circle đẹp)
+            "impact_radius_m": round(impact_radius_m, 2),    # Cho route avoidance (toàn bộ cluster)
+            "avg_radius_m": round(avg_distance, 2),          # Average distance (reference)
             "density": round(density, 2),
             "severity": severity,
             "cluster_type": cluster_type,
             "bbox": bbox,
-            "polygon": polygon_coords,
+            "polygon": polygon_coords,  # Dùng cho route avoidance (chính xác hơn circle)
             "geometry": {
                 "rings": [polygon_coords],
                 "spatialReference": {"wkid": 4326}
