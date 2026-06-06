@@ -363,10 +363,23 @@ def create_cluster_polygons(df: pd.DataFrame) -> List[Dict[str, Any]]:
             # Tính Convex Hull
             try:
                 hull = ConvexHull(cluster_points)
-                # Lấy các điểm của hull theo thứ tự
+                # Lấy các điểm của hull
                 hull_points = cluster_points[hull.vertices]
-                # Thêm điểm đầu vào cuối để đóng polygon
-                polygon_coords = hull_points.tolist()
+                
+                # QUAN TRỌNG: Sắp xếp các điểm theo thứ tự counter-clockwise
+                # Tính góc từ centroid đến mỗi điểm
+                from math import atan2
+                angles = []
+                for point in hull_points:
+                    angle = atan2(point[1] - centroid_lat, point[0] - centroid_lng)
+                    angles.append(angle)
+                
+                # Sắp xếp điểm theo góc
+                sorted_indices = np.argsort(angles)
+                hull_points_sorted = hull_points[sorted_indices]
+                
+                # Chuyển sang list và thêm điểm đầu vào cuối để đóng polygon
+                polygon_coords = hull_points_sorted.tolist()
                 polygon_coords.append(polygon_coords[0])
             except Exception as e:
                 # Fallback: dùng bounding box

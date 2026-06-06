@@ -9,7 +9,7 @@ from dbscan_clustering import dbscan_clustering, auto_tune_eps, create_cluster_p
 app = FastAPI(
     title="Smart Route Finder API",
     description="API xử lý phân cụm dựa trên DBSCAN cho ứng dụng Flutter",
-    version="2.3.0"
+    version="2.3.1"
 )
 
 # API Test xem Server có chạy không
