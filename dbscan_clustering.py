@@ -7,6 +7,8 @@ import numpy as np
 from sklearn.cluster import DBSCAN
 from sklearn.preprocessing import StandardScaler
 from sklearn.metrics import silhouette_score, adjusted_rand_score
+from scipy.spatial import ConvexHull
+from typing import List, Dict, Any
 
 
 def dbscan_clustering(df: pd.DataFrame, eps: float = 0.3, min_samples: int = 10, 
@@ -200,3 +202,203 @@ def auto_tune_eps(df: pd.DataFrame, min_samples: int = 10,
     eps = np.percentile(k_distances, percentile)
     
     return eps
+
+
+
+def create_cluster_polygons(df: pd.DataFrame) -> List[Dict[str, Any]]:
+    """
+    Tạo polygon (Convex Hull) cho mỗi cluster với centroid, radius, density, severity, và bbox
+    
+    Args:
+        df: DataFrame sau khi clustering (có cột Cluster_ID, longitude, latitude)
+        
+    Returns:
+        List of cluster polygons với format ArcGIS-compatible
+    """
+    from math import radians, cos, sin, sqrt, atan2, pi
+    
+    def haversine_distance(lon1, lat1, lon2, lat2):
+        """Tính khoảng cách Haversine giữa 2 điểm (đơn vị: mét)"""
+        R = 6371000  # Bán kính Trái Đất (mét)
+        
+        lat1, lon1, lat2, lon2 = map(radians, [lat1, lon1, lat2, lon2])
+        dlat = lat2 - lat1
+        dlon = lon2 - lon1
+        
+        a = sin(dlat/2)**2 + cos(lat1) * cos(lat2) * sin(dlon/2)**2
+        c = 2 * atan2(sqrt(a), sqrt(1-a))
+        
+        return R * c
+    
+    def calculate_severity(incident_count: int, density: float, radius_m: float) -> str:
+        """
+        Tính mức độ nghiêm trọng của cluster
+        
+        Ưu tiên incident_count (nghiệp vụ giao thông: số tai nạn quan trọng hơn mật độ)
+        
+        Args:
+            incident_count: Số sự cố
+            density: Mật độ (incidents/km²) - dùng làm yếu tố phụ
+            radius_m: Bán kính (mét)
+        
+        Returns:
+            'high', 'medium', hoặc 'low'
+        """
+        # Ưu tiên incident_count (nghiệp vụ giao thông)
+        if incident_count >= 10:
+            return "high"
+        elif incident_count >= 5:
+            return "medium"
+        else:
+            # Với cluster nhỏ (< 5 incidents), xem xét density và radius
+            # Chỉ nâng lên medium nếu thực sự dày đặc
+            if incident_count >= 3 and density >= 20.0 and radius_m < 100:
+                return "medium"
+            else:
+                return "low"
+    
+    def calculate_cluster_type(cluster_points: np.ndarray, bbox: dict) -> str:
+        """
+        Xác định hình dạng cluster: compact, linear, hoặc dispersed
+        
+        Args:
+            cluster_points: Array các điểm (longitude, latitude)
+            bbox: Bounding box {xmin, ymin, xmax, ymax}
+        
+        Returns:
+            'compact', 'linear', hoặc 'dispersed'
+        """
+        if len(cluster_points) < 3:
+            return "compact"
+        
+        # Tính aspect ratio của bbox
+        width = bbox['xmax'] - bbox['xmin']
+        height = bbox['ymax'] - bbox['ymin']
+        
+        # Tránh chia cho 0
+        if width < 1e-10 and height < 1e-10:
+            return "compact"
+        
+        aspect_ratio = max(width, height) / (min(width, height) + 1e-10)
+        
+        # Linear: dài và hẹp (ví dụ: dọc theo đường)
+        if aspect_ratio > 3.0:
+            return "linear"
+        # Compact: gần hình vuông/tròn
+        elif aspect_ratio < 2.0:
+            return "compact"
+        # Dispersed: trung gian
+        else:
+            return "dispersed"
+    
+    if df.empty or 'Cluster_ID' not in df.columns:
+        return []
+    
+    clusters = []
+    
+    # Lấy unique cluster IDs (bỏ qua noise = -1)
+    cluster_ids = df[df['Cluster_ID'] != -1]['Cluster_ID'].unique()
+    
+    for cluster_id in sorted(cluster_ids):
+        # Lấy tất cả điểm trong cluster này
+        cluster_points = df[df['Cluster_ID'] == cluster_id][['longitude', 'latitude']].values
+        
+        # Tính centroid (trung tâm)
+        centroid_lng = float(cluster_points[:, 0].mean())
+        centroid_lat = float(cluster_points[:, 1].mean())
+        
+        # Tính radius (bán kính tính bằng mét)
+        # Radius = khoảng cách xa nhất từ centroid đến các điểm trong cluster
+        max_distance = 0.0
+        for point in cluster_points:
+            distance = haversine_distance(centroid_lng, centroid_lat, point[0], point[1])
+            if distance > max_distance:
+                max_distance = distance
+        
+        radius_m = float(max_distance)
+        
+        # Tính area (diện tích circle, đơn vị: km²)
+        # QUAN TRỌNG: Thêm ngưỡng tối thiểu để tránh density bùng nổ
+        min_radius_m = 50.0  # Tối thiểu 50m
+        effective_radius_m = max(radius_m, min_radius_m)
+        area_km2 = (pi * effective_radius_m * effective_radius_m) / 1_000_000
+        
+        # Tính density (mật độ: incidents/km²)
+        incident_count = len(cluster_points)
+        density = incident_count / area_km2 if area_km2 > 0 else 0.0
+        
+        # Tính severity (mức độ nghiêm trọng) - ưu tiên incident_count
+        severity = calculate_severity(incident_count, density, radius_m)
+        
+        # Tính bounding box
+        min_lng = float(cluster_points[:, 0].min())
+        max_lng = float(cluster_points[:, 0].max())
+        min_lat = float(cluster_points[:, 1].min())
+        max_lat = float(cluster_points[:, 1].max())
+        
+        bbox = {
+            "xmin": min_lng,
+            "ymin": min_lat,
+            "xmax": max_lng,
+            "ymax": max_lat
+        }
+        
+        # Tính cluster type (compact/linear/dispersed)
+        cluster_type = calculate_cluster_type(cluster_points, bbox)
+        
+        # Lấy danh sách OBJECTID của incidents trong cluster
+        incident_object_ids = df[df['Cluster_ID'] == cluster_id]['OBJECTID'].tolist()
+        
+        if len(cluster_points) < 3:
+            # Nếu ít hơn 3 điểm, không thể tạo polygon
+            # Trả về bounding box đơn giản
+            polygon_coords = [
+                [min_lng, min_lat],
+                [max_lng, min_lat],
+                [max_lng, max_lat],
+                [min_lng, max_lat],
+                [min_lng, min_lat]  # Đóng polygon
+            ]
+        else:
+            # Tính Convex Hull
+            try:
+                hull = ConvexHull(cluster_points)
+                # Lấy các điểm của hull theo thứ tự
+                hull_points = cluster_points[hull.vertices]
+                # Thêm điểm đầu vào cuối để đóng polygon
+                polygon_coords = hull_points.tolist()
+                polygon_coords.append(polygon_coords[0])
+            except Exception as e:
+                # Fallback: dùng bounding box
+                polygon_coords = [
+                    [min_lng, min_lat],
+                    [max_lng, min_lat],
+                    [max_lng, max_lat],
+                    [min_lng, max_lat],
+                    [min_lng, min_lat]
+                ]
+        
+        # Tạo cluster info
+        cluster_info = {
+            "cluster_id": int(cluster_id),
+            "incident_count": incident_count,
+            "incident_object_ids": [int(oid) for oid in incident_object_ids],
+            "centroid": {
+                "lat": centroid_lat,
+                "lng": centroid_lng
+            },
+            "radius_m": radius_m,
+            "density": round(density, 2),
+            "severity": severity,
+            "cluster_type": cluster_type,
+            "bbox": bbox,
+            "polygon": polygon_coords,
+            "geometry": {
+                "rings": [polygon_coords],
+                "spatialReference": {"wkid": 4326}
+            }
+        }
+        
+        clusters.append(cluster_info)
+    
+    return clusters

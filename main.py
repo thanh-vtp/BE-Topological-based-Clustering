@@ -3,13 +3,13 @@ import pandas as pd
 import numpy as np
 
 from arcgis_service import fetch_data_from_arcgis
-from dbscan_clustering import dbscan_clustering, auto_tune_eps
+from dbscan_clustering import dbscan_clustering, auto_tune_eps, create_cluster_polygons
 
 # Khởi tạo App FastAPI
 app = FastAPI(
     title="Smart Route Finder API",
     description="API xử lý phân cụm dựa trên DBSCAN cho ứng dụng Flutter",
-    version="2.0.0"
+    version="2.3.0"
 )
 
 # API Test xem Server có chạy không
@@ -34,7 +34,14 @@ def calculate_clusters(lat: float = 0.0, lng: float = 0.0, radius_km: float = 1.
             }
 
         # Bước 2: Auto-tune eps và thực hiện DBSCAN clustering
-        eps = auto_tune_eps(df_raw, min_samples=2, percentile=90.0)
+        # Giảm percentile xuống 70% để eps nhỏ hơn (phù hợp với giao thông đô thị)
+        eps = auto_tune_eps(df_raw, min_samples=2, percentile=70.0)
+        
+        # Đảm bảo eps không quá lớn (tối đa ~500m)
+        max_eps = 0.005  # ~500 meters in degrees
+        if eps > max_eps:
+            eps = max_eps
+        
         df_clustered = dbscan_clustering(df_raw, eps=eps, min_samples=2)
         
         # Bước 3: Tiền xử lý trước khi trả về JSON
@@ -58,6 +65,9 @@ def calculate_clusters(lat: float = 0.0, lng: float = 0.0, radius_km: float = 1.
         n_noise = list(df_clustered['Cluster_ID']).count(-1)
         n_core = df_clustered['Is_Core_Point'].sum() if 'Is_Core_Point' in df_clustered.columns else 0
 
+        # Tạo polygons cho mỗi cluster
+        cluster_polygons = create_cluster_polygons(df_clustered)
+
         # Bước 4: Trả kết quả về cho Flutter
         return {
             "status": "success",
@@ -70,6 +80,7 @@ def calculate_clusters(lat: float = 0.0, lng: float = 0.0, radius_km: float = 1.
                 "n_core_points": int(n_core),
                 "eps": float(eps)
             },
+            "clusters": cluster_polygons,
             "params_received": {"lat": lat, "lng": lng, "radius_km": radius_km},
             "data": result_data
         }
