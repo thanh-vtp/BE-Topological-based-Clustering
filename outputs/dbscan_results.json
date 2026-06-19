@@ -1,0 +1,1623 @@
+{
+  "status": "success",
+  "message": "DBSCAN clustering completed",
+  "total_records": 66,
+  "clustering_info": {
+    "algorithm": "DBSCAN",
+    "n_clusters": 7,
+    "n_noise": 19,
+    "n_core_points": 47,
+    "noise_ratio": 0.2879,
+    "silhouette_score": 0.9289731925444688
+  },
+  "clusters": [
+    {
+      "cluster_id": 0,
+      "incident_count": 18,
+      "incident_object_ids": [
+        5,
+        23,
+        24,
+        25,
+        26,
+        27,
+        29,
+        30,
+        31,
+        32,
+        33,
+        47,
+        48,
+        50,
+        52,
+        53,
+        55,
+        60
+      ],
+      "centroid": {
+        "lat": 12.284367516666665,
+        "lng": 109.17848155000001
+      },
+      "display_radius_m": 50.0,
+      "impact_radius_m": 100.0,
+      "avg_radius_m": 2.31,
+      "density": 2291.83,
+      "severity": "high",
+      "cluster_type": "compact",
+      "bbox": {
+        "xmin": 109.1784592,
+        "ymin": 12.284340999999989,
+        "xmax": 109.1785133,
+        "ymax": 12.284395099999996
+      },
+      "polygon": [
+        [
+          109.17846169999999,
+          12.284340999999989
+        ],
+        [
+          109.1784842,
+          12.2843452
+        ],
+        [
+          109.1785133,
+          12.284392199999983
+        ],
+        [
+          109.1784592,
+          12.284395099999996
+        ],
+        [
+          109.17846169999999,
+          12.284340999999989
+        ]
+      ],
+      "geometry": {
+        "rings": [
+          [
+            [
+              109.17846169999999,
+              12.284340999999989
+            ],
+            [
+              109.1784842,
+              12.2843452
+            ],
+            [
+              109.1785133,
+              12.284392199999983
+            ],
+            [
+              109.1784592,
+              12.284395099999996
+            ],
+            [
+              109.17846169999999,
+              12.284340999999989
+            ]
+          ]
+        ],
+        "spatialReference": {
+          "wkid": 4326
+        }
+      }
+    },
+    {
+      "cluster_id": 1,
+      "incident_count": 10,
+      "incident_object_ids": [
+        51,
+        54,
+        56,
+        57,
+        58,
+        59,
+        62,
+        63,
+        64,
+        76
+      ],
+      "centroid": {
+        "lat": 12.265384999999997,
+        "lng": 109.20024170000002
+      },
+      "display_radius_m": 50.0,
+      "impact_radius_m": 100.0,
+      "avg_radius_m": 0.0,
+      "density": 1273.24,
+      "severity": "high",
+      "cluster_type": "compact",
+      "bbox": {
+        "xmin": 109.2002417,
+        "ymin": 12.265384999999997,
+        "xmax": 109.2002417,
+        "ymax": 12.265384999999997
+      },
+      "polygon": [
+        [
+          109.2002417,
+          12.265384999999997
+        ],
+        [
+          109.2002417,
+          12.265384999999997
+        ],
+        [
+          109.2002417,
+          12.265384999999997
+        ],
+        [
+          109.2002417,
+          12.265384999999997
+        ],
+        [
+          109.2002417,
+          12.265384999999997
+        ]
+      ],
+      "geometry": {
+        "rings": [
+          [
+            [
+              109.2002417,
+              12.265384999999997
+            ],
+            [
+              109.2002417,
+              12.265384999999997
+            ],
+            [
+              109.2002417,
+              12.265384999999997
+            ],
+            [
+              109.2002417,
+              12.265384999999997
+            ],
+            [
+              109.2002417,
+              12.265384999999997
+            ]
+          ]
+        ],
+        "spatialReference": {
+          "wkid": 4326
+        }
+      }
+    },
+    {
+      "cluster_id": 2,
+      "incident_count": 4,
+      "incident_object_ids": [
+        85,
+        86,
+        87,
+        88
+      ],
+      "centroid": {
+        "lat": 12.267928299999994,
+        "lng": 109.1970033
+      },
+      "display_radius_m": 50.0,
+      "impact_radius_m": 100.0,
+      "avg_radius_m": 0.0,
+      "density": 509.3,
+      "severity": "low",
+      "cluster_type": "compact",
+      "bbox": {
+        "xmin": 109.1970033,
+        "ymin": 12.267928299999994,
+        "xmax": 109.1970033,
+        "ymax": 12.267928299999994
+      },
+      "polygon": [
+        [
+          109.1970033,
+          12.267928299999994
+        ],
+        [
+          109.1970033,
+          12.267928299999994
+        ],
+        [
+          109.1970033,
+          12.267928299999994
+        ],
+        [
+          109.1970033,
+          12.267928299999994
+        ],
+        [
+          109.1970033,
+          12.267928299999994
+        ]
+      ],
+      "geometry": {
+        "rings": [
+          [
+            [
+              109.1970033,
+              12.267928299999994
+            ],
+            [
+              109.1970033,
+              12.267928299999994
+            ],
+            [
+              109.1970033,
+              12.267928299999994
+            ],
+            [
+              109.1970033,
+              12.267928299999994
+            ],
+            [
+              109.1970033,
+              12.267928299999994
+            ]
+          ]
+        ],
+        "spatialReference": {
+          "wkid": 4326
+        }
+      }
+    },
+    {
+      "cluster_id": 3,
+      "incident_count": 5,
+      "incident_object_ids": [
+        90,
+        91,
+        92,
+        93,
+        94
+      ],
+      "centroid": {
+        "lat": 12.27336829999999,
+        "lng": 109.1980883
+      },
+      "display_radius_m": 50.0,
+      "impact_radius_m": 100.0,
+      "avg_radius_m": 0.0,
+      "density": 636.62,
+      "severity": "medium",
+      "cluster_type": "compact",
+      "bbox": {
+        "xmin": 109.1980883,
+        "ymin": 12.27336829999999,
+        "xmax": 109.1980883,
+        "ymax": 12.27336829999999
+      },
+      "polygon": [
+        [
+          109.1980883,
+          12.27336829999999
+        ],
+        [
+          109.1980883,
+          12.27336829999999
+        ],
+        [
+          109.1980883,
+          12.27336829999999
+        ],
+        [
+          109.1980883,
+          12.27336829999999
+        ],
+        [
+          109.1980883,
+          12.27336829999999
+        ]
+      ],
+      "geometry": {
+        "rings": [
+          [
+            [
+              109.1980883,
+              12.27336829999999
+            ],
+            [
+              109.1980883,
+              12.27336829999999
+            ],
+            [
+              109.1980883,
+              12.27336829999999
+            ],
+            [
+              109.1980883,
+              12.27336829999999
+            ],
+            [
+              109.1980883,
+              12.27336829999999
+            ]
+          ]
+        ],
+        "spatialReference": {
+          "wkid": 4326
+        }
+      }
+    },
+    {
+      "cluster_id": 4,
+      "incident_count": 3,
+      "incident_object_ids": [
+        95,
+        96,
+        97
+      ],
+      "centroid": {
+        "lat": 12.247208299999999,
+        "lng": 109.18903
+      },
+      "display_radius_m": 50.0,
+      "impact_radius_m": 100.0,
+      "avg_radius_m": 0.0,
+      "density": 381.97,
+      "severity": "low",
+      "cluster_type": "compact",
+      "bbox": {
+        "xmin": 109.18903,
+        "ymin": 12.247208299999999,
+        "xmax": 109.18903,
+        "ymax": 12.247208299999999
+      },
+      "polygon": [
+        [
+          109.18903,
+          12.247208299999999
+        ],
+        [
+          109.18903,
+          12.247208299999999
+        ],
+        [
+          109.18903,
+          12.247208299999999
+        ],
+        [
+          109.18903,
+          12.247208299999999
+        ],
+        [
+          109.18903,
+          12.247208299999999
+        ]
+      ],
+      "geometry": {
+        "rings": [
+          [
+            [
+              109.18903,
+              12.247208299999999
+            ],
+            [
+              109.18903,
+              12.247208299999999
+            ],
+            [
+              109.18903,
+              12.247208299999999
+            ],
+            [
+              109.18903,
+              12.247208299999999
+            ],
+            [
+              109.18903,
+              12.247208299999999
+            ]
+          ]
+        ],
+        "spatialReference": {
+          "wkid": 4326
+        }
+      }
+    },
+    {
+      "cluster_id": 5,
+      "incident_count": 4,
+      "incident_object_ids": [
+        98,
+        109,
+        110,
+        111
+      ],
+      "centroid": {
+        "lat": 12.246766699999997,
+        "lng": 109.189695
+      },
+      "display_radius_m": 50.0,
+      "impact_radius_m": 100.0,
+      "avg_radius_m": 0.0,
+      "density": 509.3,
+      "severity": "low",
+      "cluster_type": "compact",
+      "bbox": {
+        "xmin": 109.189695,
+        "ymin": 12.246766699999997,
+        "xmax": 109.189695,
+        "ymax": 12.246766699999997
+      },
+      "polygon": [
+        [
+          109.189695,
+          12.246766699999997
+        ],
+        [
+          109.189695,
+          12.246766699999997
+        ],
+        [
+          109.189695,
+          12.246766699999997
+        ],
+        [
+          109.189695,
+          12.246766699999997
+        ],
+        [
+          109.189695,
+          12.246766699999997
+        ]
+      ],
+      "geometry": {
+        "rings": [
+          [
+            [
+              109.189695,
+              12.246766699999997
+            ],
+            [
+              109.189695,
+              12.246766699999997
+            ],
+            [
+              109.189695,
+              12.246766699999997
+            ],
+            [
+              109.189695,
+              12.246766699999997
+            ],
+            [
+              109.189695,
+              12.246766699999997
+            ]
+          ]
+        ],
+        "spatialReference": {
+          "wkid": 4326
+        }
+      }
+    },
+    {
+      "cluster_id": 6,
+      "incident_count": 3,
+      "incident_object_ids": [
+        102,
+        112,
+        113
+      ],
+      "centroid": {
+        "lat": 12.28449983333333,
+        "lng": 109.17837676666666
+      },
+      "display_radius_m": 50.0,
+      "impact_radius_m": 100.0,
+      "avg_radius_m": 0.57,
+      "density": 381.97,
+      "severity": "low",
+      "cluster_type": "compact",
+      "bbox": {
+        "xmin": 109.1783724,
+        "ymin": 12.284496299999997,
+        "xmax": 109.1783832,
+        "ymax": 12.284502899999994
+      },
+      "polygon": [
+        [
+          109.1783747,
+          12.284496299999997
+        ],
+        [
+          109.1783832,
+          12.284502899999994
+        ],
+        [
+          109.1783724,
+          12.2845003
+        ],
+        [
+          109.1783747,
+          12.284496299999997
+        ]
+      ],
+      "geometry": {
+        "rings": [
+          [
+            [
+              109.1783747,
+              12.284496299999997
+            ],
+            [
+              109.1783832,
+              12.284502899999994
+            ],
+            [
+              109.1783724,
+              12.2845003
+            ],
+            [
+              109.1783747,
+              12.284496299999997
+            ]
+          ]
+        ],
+        "spatialReference": {
+          "wkid": 4326
+        }
+      }
+    }
+  ],
+  "data": [
+    {
+      "OBJECTID": 5,
+      "longitude": 109.1784719,
+      "latitude": 12.284359300000002,
+      "GlobalID": "cccbf714-ae9b-438a-b36f-bc8e72681be9",
+      "incident_uuid": "090c6436-97e2-4537-8755-0ad5bdaef780",
+      "incident_type": "crash",
+      "severity": "low",
+      "status": "fake",
+      "CreationDate": 1780103137682,
+      "Creator": "",
+      "EditDate": 1780156634743,
+      "Editor": "",
+      "Cluster_ID": 0,
+      "Is_Core_Point": true
+    },
+    {
+      "OBJECTID": 23,
+      "longitude": 109.1785133,
+      "latitude": 12.284392199999983,
+      "GlobalID": "12c28858-daf7-47fb-b7e5-6f6bec87e029",
+      "incident_uuid": "236ebf54-16e6-4368-9aea-17457a92aefe",
+      "incident_type": "traffic",
+      "severity": "low",
+      "status": "active",
+      "CreationDate": 1780169724682,
+      "Creator": "",
+      "EditDate": 1780194916654,
+      "Editor": "",
+      "Cluster_ID": 0,
+      "Is_Core_Point": true
+    },
+    {
+      "OBJECTID": 24,
+      "longitude": 109.1784825,
+      "latitude": 12.284353200000007,
+      "GlobalID": "f794aeff-e688-4353-82b5-252c9e88c542",
+      "incident_uuid": "16119e53-e254-4b46-8c1d-b2f7c957abef",
+      "incident_type": "police",
+      "severity": "low",
+      "status": "active",
+      "CreationDate": 1780169728549,
+      "Creator": "",
+      "EditDate": 1780194963463,
+      "Editor": "",
+      "Cluster_ID": 0,
+      "Is_Core_Point": true
+    },
+    {
+      "OBJECTID": 25,
+      "longitude": 109.1784842,
+      "latitude": 12.2843452,
+      "GlobalID": "8fb58c87-d09c-4629-8729-2fc4e784cac8",
+      "incident_uuid": "46a5e7e6-53f5-4b06-b509-305515d6df68",
+      "incident_type": "hazard",
+      "severity": "low",
+      "status": "active",
+      "CreationDate": 1780169733190,
+      "Creator": "",
+      "EditDate": 1780169735304,
+      "Editor": "",
+      "Cluster_ID": 0,
+      "Is_Core_Point": true
+    },
+    {
+      "OBJECTID": 26,
+      "longitude": 109.1784781,
+      "latitude": 12.284346399999986,
+      "GlobalID": "40324d89-069f-4336-9306-830afdafd550",
+      "incident_uuid": "1cf883cc-0558-4339-813d-ea67b6084ba5",
+      "incident_type": "closure",
+      "severity": "low",
+      "status": "active",
+      "CreationDate": 1780169749470,
+      "Creator": "",
+      "EditDate": 1780169750493,
+      "Editor": "",
+      "Cluster_ID": 0,
+      "Is_Core_Point": true
+    },
+    {
+      "OBJECTID": 27,
+      "longitude": 109.1784811,
+      "latitude": 12.284345299999998,
+      "GlobalID": "38d7dcaf-7e2d-435f-85c0-cbba673456f3",
+      "incident_uuid": "226a2698-5950-441e-832b-ea59d93bdbde",
+      "incident_type": "camera",
+      "severity": "low",
+      "status": "active",
+      "CreationDate": 1780169755668,
+      "Creator": "",
+      "EditDate": 1780169757011,
+      "Editor": "",
+      "Cluster_ID": 0,
+      "Is_Core_Point": true
+    },
+    {
+      "OBJECTID": 28,
+      "longitude": 109.17846750000001,
+      "latitude": 12.284416199999988,
+      "GlobalID": "d116ee45-69db-4e53-99d4-16e77138d655",
+      "incident_uuid": "cb34d6b5-dbc9-4a35-b802-91055484d89e",
+      "incident_type": "crash",
+      "severity": "medium",
+      "status": "active",
+      "CreationDate": 1780169819762,
+      "Creator": "",
+      "EditDate": 1780194938976,
+      "Editor": "",
+      "Cluster_ID": -1,
+      "Is_Core_Point": false
+    },
+    {
+      "OBJECTID": 29,
+      "longitude": 109.1784592,
+      "latitude": 12.284395099999996,
+      "GlobalID": "87e7b045-f0f2-468d-be46-27c96ce19790",
+      "incident_uuid": "0892d3ab-b715-4024-945d-3fd5e2cc5bc6",
+      "incident_type": "traffic",
+      "severity": "low",
+      "status": "active",
+      "CreationDate": 1780169826110,
+      "Creator": "",
+      "EditDate": 1780194943932,
+      "Editor": "",
+      "Cluster_ID": 0,
+      "Is_Core_Point": true
+    },
+    {
+      "OBJECTID": 30,
+      "longitude": 109.1784674,
+      "latitude": 12.284380600000002,
+      "GlobalID": "e9df4e5e-1d01-4031-9bae-1b9aab3fa374",
+      "incident_uuid": "3fd41a8b-466b-42a5-b29e-b4f902792b69",
+      "incident_type": "police",
+      "severity": "low",
+      "status": "active",
+      "CreationDate": 1780169838695,
+      "Creator": "",
+      "EditDate": 1780195026794,
+      "Editor": "",
+      "Cluster_ID": 0,
+      "Is_Core_Point": true
+    },
+    {
+      "OBJECTID": 31,
+      "longitude": 109.1784674,
+      "latitude": 12.284372200000005,
+      "GlobalID": "268b5312-931b-49ef-93cc-2cd49003652e",
+      "incident_uuid": "e78e958c-665a-4983-9709-eaab2aa1d098",
+      "incident_type": "hazard",
+      "severity": "low",
+      "status": "active",
+      "CreationDate": 1780169844061,
+      "Creator": "",
+      "EditDate": 1780169845405,
+      "Editor": "",
+      "Cluster_ID": 0,
+      "Is_Core_Point": true
+    },
+    {
+      "OBJECTID": 32,
+      "longitude": 109.1784732,
+      "latitude": 12.284365200000003,
+      "GlobalID": "e9a33a2e-8a9f-442d-bf4c-9d0e89fd9898",
+      "incident_uuid": "2421e801-629a-4161-8252-08fe8274ce2e",
+      "incident_type": "closure",
+      "severity": "medium",
+      "status": "active",
+      "CreationDate": 1780169865644,
+      "Creator": "",
+      "EditDate": 1780169866705,
+      "Editor": "",
+      "Cluster_ID": 0,
+      "Is_Core_Point": true
+    },
+    {
+      "OBJECTID": 33,
+      "longitude": 109.1784739,
+      "latitude": 12.284361399999996,
+      "GlobalID": "a49b8f75-7b6b-4d8b-9d37-4ef1178a8d62",
+      "incident_uuid": "95aa1319-5c5a-449b-843e-eb52ecfef094",
+      "incident_type": "camera",
+      "severity": "medium",
+      "status": "active",
+      "CreationDate": 1780169876644,
+      "Creator": "",
+      "EditDate": 1780195010838,
+      "Editor": "",
+      "Cluster_ID": 0,
+      "Is_Core_Point": true
+    },
+    {
+      "OBJECTID": 35,
+      "longitude": 109.20422709999998,
+      "latitude": 12.267999800000009,
+      "GlobalID": "edf0e9c9-2f81-459c-a50c-3648db49ab1a",
+      "incident_uuid": "83b4d686-71af-4800-9232-75f58306f2bf",
+      "incident_type": "camera",
+      "severity": "low",
+      "status": "active",
+      "CreationDate": 1780194801689,
+      "Creator": "",
+      "EditDate": 1780826024243,
+      "Editor": "",
+      "Cluster_ID": -1,
+      "Is_Core_Point": false
+    },
+    {
+      "OBJECTID": 37,
+      "longitude": 109.12793349999998,
+      "latitude": 11.992719899999987,
+      "GlobalID": "2c3e310b-06e7-4d38-8580-01b01dcc879b",
+      "incident_uuid": "a636d484-abdd-45e4-bbec-867a033cb034",
+      "incident_type": "camera",
+      "severity": "low",
+      "status": "active",
+      "CreationDate": 1780286397012,
+      "Creator": "",
+      "EditDate": 1780293806323,
+      "Editor": "",
+      "Cluster_ID": -1,
+      "Is_Core_Point": false
+    },
+    {
+      "OBJECTID": 38,
+      "longitude": 109.1279347,
+      "latitude": 11.992770700000001,
+      "GlobalID": "d7c00e13-36ce-4503-88aa-244e38d4974c",
+      "incident_uuid": "1d78f62a-2bef-4ae2-8f54-6db5f8347826",
+      "incident_type": "police",
+      "severity": "medium",
+      "status": "active",
+      "CreationDate": 1780286509037,
+      "Creator": "",
+      "EditDate": 1780293797064,
+      "Editor": "",
+      "Cluster_ID": -1,
+      "Is_Core_Point": false
+    },
+    {
+      "OBJECTID": 43,
+      "longitude": 109.18212739999998,
+      "latitude": 12.285763799999996,
+      "GlobalID": "71ce2398-9b14-4cc8-8eed-3ec84c9e647e",
+      "incident_uuid": "1b656722-2841-48d9-b86b-63ff6e625048",
+      "incident_type": "closure",
+      "severity": "high",
+      "status": "fake",
+      "CreationDate": 1780660716462,
+      "Creator": "",
+      "EditDate": 1780987033349,
+      "Editor": "",
+      "Cluster_ID": -1,
+      "Is_Core_Point": false
+    },
+    {
+      "OBJECTID": 44,
+      "longitude": 109.1826586,
+      "latitude": 12.285846199999995,
+      "GlobalID": "94e22159-d880-4481-8582-871964699f14",
+      "incident_uuid": "6d3c66de-59d4-4f75-a684-b379184efc0e",
+      "incident_type": "closure",
+      "severity": "high",
+      "status": "active",
+      "CreationDate": 1780660777593,
+      "Creator": "",
+      "EditDate": 1780661832204,
+      "Editor": "",
+      "Cluster_ID": -1,
+      "Is_Core_Point": false
+    },
+    {
+      "OBJECTID": 45,
+      "longitude": 109.2007964,
+      "latitude": 12.2711988,
+      "GlobalID": "5797ac27-da33-41dd-927e-c3fb3954e6dd",
+      "incident_uuid": "a2be9eed-97c4-4d46-9d63-095e67b47856",
+      "incident_type": "traffic",
+      "severity": "high",
+      "status": "active",
+      "CreationDate": 1780661682008,
+      "Creator": "",
+      "EditDate": 1780661822627,
+      "Editor": "",
+      "Cluster_ID": -1,
+      "Is_Core_Point": false
+    },
+    {
+      "OBJECTID": 46,
+      "longitude": 109.2007514,
+      "latitude": 12.271179000000005,
+      "GlobalID": "5faa1edc-4a07-4229-b294-35eb053377c2",
+      "incident_uuid": "376bd1a3-d80d-48f3-a5ca-2983b3087ea1",
+      "incident_type": "traffic",
+      "severity": "medium",
+      "status": "active",
+      "CreationDate": 1780661808812,
+      "Creator": "",
+      "EditDate": 1780661810327,
+      "Editor": "",
+      "Cluster_ID": -1,
+      "Is_Core_Point": false
+    },
+    {
+      "OBJECTID": 47,
+      "longitude": 109.1784927,
+      "latitude": 12.284366599999998,
+      "GlobalID": "0cf1301d-788a-4e28-881f-47d09dcbe28f",
+      "incident_uuid": "18958a56-7d41-4b5c-9e4a-cccc2279ecb6",
+      "incident_type": "camera",
+      "severity": "medium",
+      "status": "active",
+      "CreationDate": 1780806131843,
+      "Creator": "",
+      "EditDate": 1780806133401,
+      "Editor": "",
+      "Cluster_ID": 0,
+      "Is_Core_Point": true
+    },
+    {
+      "OBJECTID": 48,
+      "longitude": 109.1784922,
+      "latitude": 12.284391499999998,
+      "GlobalID": "e2207973-3011-499c-8fb7-071fb9ff6697",
+      "incident_uuid": "59c05d3d-e8f9-4f1a-969a-a3a67efdde04",
+      "incident_type": "traffic",
+      "severity": "low",
+      "status": "active",
+      "CreationDate": 1780806270766,
+      "Creator": "",
+      "EditDate": 1780806272546,
+      "Editor": "",
+      "Cluster_ID": 0,
+      "Is_Core_Point": true
+    },
+    {
+      "OBJECTID": 49,
+      "longitude": 109.1785205,
+      "latitude": 12.284436599999996,
+      "GlobalID": "94316373-deff-4e27-8746-8a3c07106632",
+      "incident_uuid": "3a89519e-139c-497f-80b7-4b2cfecc989f",
+      "incident_type": "hazard",
+      "severity": "low",
+      "status": "active",
+      "CreationDate": 1780806589728,
+      "Creator": "",
+      "EditDate": 1780806592859,
+      "Editor": "",
+      "Cluster_ID": -1,
+      "Is_Core_Point": false
+    },
+    {
+      "OBJECTID": 50,
+      "longitude": 109.1784766,
+      "latitude": 12.284385400000001,
+      "GlobalID": "70a80eca-19c4-4099-845d-888cef39de4a",
+      "incident_uuid": "c159d658-a51d-4547-8ae1-0562a7611cbc",
+      "incident_type": "police",
+      "severity": "low",
+      "status": "active",
+      "CreationDate": 1780807048083,
+      "Creator": "",
+      "EditDate": 1780807051588,
+      "Editor": "",
+      "Cluster_ID": 0,
+      "Is_Core_Point": true
+    },
+    {
+      "OBJECTID": 51,
+      "longitude": 109.2002417,
+      "latitude": 12.265384999999997,
+      "GlobalID": "c316ed4b-3d49-4a22-afa4-21418eb25b9c",
+      "incident_uuid": "0b2d7b9e-7dc8-4667-99d4-d128faf091c4",
+      "incident_type": "traffic",
+      "severity": "low",
+      "status": "active",
+      "CreationDate": 1780807669719,
+      "Creator": "",
+      "EditDate": 1780807671762,
+      "Editor": "",
+      "Cluster_ID": 1,
+      "Is_Core_Point": true
+    },
+    {
+      "OBJECTID": 52,
+      "longitude": 109.17849860000001,
+      "latitude": 12.284377999999995,
+      "GlobalID": "089f7f07-38fd-4fac-8926-332e0077ddbd",
+      "incident_uuid": "6c6bce66-068d-4f8d-ad17-84e647d1449b",
+      "incident_type": "police",
+      "severity": "low",
+      "status": "active",
+      "CreationDate": 1780807728564,
+      "Creator": "",
+      "EditDate": 1780807729860,
+      "Editor": "",
+      "Cluster_ID": 0,
+      "Is_Core_Point": true
+    },
+    {
+      "OBJECTID": 53,
+      "longitude": 109.17850639999999,
+      "latitude": 12.284384599999994,
+      "GlobalID": "e72b16ae-c1e5-4dd8-94b5-96600d4ad05a",
+      "incident_uuid": "e6f235ea-365e-460b-817f-7a05e57eff76",
+      "incident_type": "crash",
+      "severity": "low",
+      "status": "active",
+      "CreationDate": 1780808111486,
+      "Creator": "",
+      "EditDate": 1780808114691,
+      "Editor": "",
+      "Cluster_ID": 0,
+      "Is_Core_Point": true
+    },
+    {
+      "OBJECTID": 54,
+      "longitude": 109.2002417,
+      "latitude": 12.265384999999997,
+      "GlobalID": "482c4c05-215c-4473-a262-0e9385a25c5a",
+      "incident_uuid": "5a68f7fe-d359-4814-b440-805f6454d839",
+      "incident_type": "police",
+      "severity": "low",
+      "status": "active",
+      "CreationDate": 1780808147465,
+      "Creator": "",
+      "EditDate": 1780808148577,
+      "Editor": "",
+      "Cluster_ID": 1,
+      "Is_Core_Point": true
+    },
+    {
+      "OBJECTID": 55,
+      "longitude": 109.17846169999999,
+      "latitude": 12.284340999999989,
+      "GlobalID": "fdf88d9a-fad3-44d0-8b9e-cb55b0de274e",
+      "incident_uuid": "b7250695-c057-4c88-8aca-1b5294c967f0",
+      "incident_type": "crash",
+      "severity": "high",
+      "status": "active",
+      "CreationDate": 1780808575262,
+      "Creator": "",
+      "EditDate": 1780808578379,
+      "Editor": "",
+      "Cluster_ID": 0,
+      "Is_Core_Point": true
+    },
+    {
+      "OBJECTID": 56,
+      "longitude": 109.2002417,
+      "latitude": 12.265384999999997,
+      "GlobalID": "722b37c3-b684-455f-9d3e-985b77890a38",
+      "incident_uuid": "14cc0b1e-e784-4b5d-8d9c-40fc702f00c5",
+      "incident_type": "traffic",
+      "severity": "low",
+      "status": "active",
+      "CreationDate": 1780808766107,
+      "Creator": "",
+      "EditDate": 1780808767869,
+      "Editor": "",
+      "Cluster_ID": 1,
+      "Is_Core_Point": true
+    },
+    {
+      "OBJECTID": 57,
+      "longitude": 109.2002417,
+      "latitude": 12.265384999999997,
+      "GlobalID": "d929698f-ba12-4565-bb99-058e1f4d09cf",
+      "incident_uuid": "654e52a1-e815-424c-9ae3-96b8f0a1d0dc",
+      "incident_type": "hazard",
+      "severity": "low",
+      "status": "active",
+      "CreationDate": 1780808799271,
+      "Creator": "",
+      "EditDate": 1780808801078,
+      "Editor": "",
+      "Cluster_ID": 1,
+      "Is_Core_Point": true
+    },
+    {
+      "OBJECTID": 58,
+      "longitude": 109.2002417,
+      "latitude": 12.265384999999997,
+      "GlobalID": "c2ef3ca9-7ae2-45cb-a4c2-b9a25688f067",
+      "incident_uuid": "51929134-b85f-447e-8f5b-15f12e1d928c",
+      "incident_type": "traffic",
+      "severity": "medium",
+      "status": "active",
+      "CreationDate": 1780810275400,
+      "Creator": "",
+      "EditDate": 1780810276981,
+      "Editor": "",
+      "Cluster_ID": 1,
+      "Is_Core_Point": true
+    },
+    {
+      "OBJECTID": 59,
+      "longitude": 109.2002417,
+      "latitude": 12.265384999999997,
+      "GlobalID": "9c3c18c4-3232-4742-9615-ed25dd495364",
+      "incident_uuid": "574d794b-ef92-436f-9265-e3b4504c5d90",
+      "incident_type": "hazard",
+      "severity": "high",
+      "status": "active",
+      "CreationDate": 1780810298831,
+      "Creator": "",
+      "EditDate": 1780810300256,
+      "Editor": "",
+      "Cluster_ID": 1,
+      "Is_Core_Point": true
+    },
+    {
+      "OBJECTID": 60,
+      "longitude": 109.1784875,
+      "latitude": 12.284352100000005,
+      "GlobalID": "0c2afe82-3c12-494e-89b0-a8c053eb22c8",
+      "incident_uuid": "df7b372d-39ff-4b8e-b71f-977e8bb15265",
+      "incident_type": "camera",
+      "severity": "low",
+      "status": "active",
+      "CreationDate": 1780810322543,
+      "Creator": "",
+      "EditDate": 1780810325222,
+      "Editor": "",
+      "Cluster_ID": 0,
+      "Is_Core_Point": true
+    },
+    {
+      "OBJECTID": 62,
+      "longitude": 109.2002417,
+      "latitude": 12.265384999999997,
+      "GlobalID": "1a6fc52c-ead0-4423-a8c0-93d51487fec1",
+      "incident_uuid": "f7753c26-be2a-4041-b4b1-cba6ffb6082c",
+      "incident_type": "hazard",
+      "severity": "high",
+      "status": "active",
+      "CreationDate": 1780812584387,
+      "Creator": "",
+      "EditDate": 1780812588270,
+      "Editor": "",
+      "Cluster_ID": 1,
+      "Is_Core_Point": true
+    },
+    {
+      "OBJECTID": 63,
+      "longitude": 109.2002417,
+      "latitude": 12.265384999999997,
+      "GlobalID": "23cc1a4d-d48a-4634-b794-f1288893ab86",
+      "incident_uuid": "c52f9d6f-cb39-4866-957e-0415aa69e9a5",
+      "incident_type": "closure",
+      "severity": "medium",
+      "status": "active",
+      "CreationDate": 1780812600598,
+      "Creator": "",
+      "EditDate": 1780812602001,
+      "Editor": "",
+      "Cluster_ID": 1,
+      "Is_Core_Point": true
+    },
+    {
+      "OBJECTID": 64,
+      "longitude": 109.2002417,
+      "latitude": 12.265384999999997,
+      "GlobalID": "8b5bd045-4c78-4ffb-ae23-e88c011de0c9",
+      "incident_uuid": "ba0dff90-62f0-4ece-8a94-d6266501a6c5",
+      "incident_type": "hazard",
+      "severity": "low",
+      "status": "active",
+      "CreationDate": 1780813581002,
+      "Creator": "",
+      "EditDate": 1780813582560,
+      "Editor": "",
+      "Cluster_ID": 1,
+      "Is_Core_Point": true
+    },
+    {
+      "OBJECTID": 76,
+      "longitude": 109.2002417,
+      "latitude": 12.265384999999997,
+      "GlobalID": "577615f5-aa46-4343-bfe9-e860da9b39ef",
+      "incident_uuid": "ec918563-7492-45da-b203-c584c73821e3",
+      "incident_type": "crash",
+      "severity": "low",
+      "status": "active",
+      "CreationDate": 1780819688986,
+      "Creator": "",
+      "EditDate": 1780819690315,
+      "Editor": "",
+      "Cluster_ID": 1,
+      "Is_Core_Point": true
+    },
+    {
+      "OBJECTID": 77,
+      "longitude": 109.1890298,
+      "latitude": 12.2467725,
+      "GlobalID": "cbf0f227-e742-419a-abd2-74207873c16b",
+      "incident_uuid": "eca25c94-cab6-407d-9e5c-ebaaec3958b2",
+      "incident_type": "camera",
+      "severity": "medium",
+      "status": "active",
+      "CreationDate": 1780857954597,
+      "Creator": "",
+      "EditDate": 1780857956157,
+      "Editor": "",
+      "Cluster_ID": -1,
+      "Is_Core_Point": false
+    },
+    {
+      "OBJECTID": 81,
+      "longitude": 109.19655,
+      "latitude": 12.253101699999997,
+      "GlobalID": "54583601-eefd-4f25-83cb-d6762a7a8021",
+      "incident_uuid": "2a94766e-8716-4ed0-ad72-ba6cda820674",
+      "incident_type": "traffic",
+      "severity": "high",
+      "status": "active",
+      "CreationDate": 1780917809582,
+      "Creator": "",
+      "EditDate": 1780917812252,
+      "Editor": "",
+      "Cluster_ID": -1,
+      "Is_Core_Point": false
+    },
+    {
+      "OBJECTID": 83,
+      "longitude": 109.19466,
+      "latitude": 12.249343299999992,
+      "GlobalID": "cf2784cb-84fc-4395-986d-c9ac4582ae65",
+      "incident_uuid": "c5772d7a-eabd-4f6e-96bd-25b7caf68932",
+      "incident_type": "police",
+      "severity": "low",
+      "status": "active",
+      "CreationDate": 1780917914601,
+      "Creator": "",
+      "EditDate": 1780917916258,
+      "Editor": "",
+      "Cluster_ID": -1,
+      "Is_Core_Point": false
+    },
+    {
+      "OBJECTID": 85,
+      "longitude": 109.1970033,
+      "latitude": 12.267928299999994,
+      "GlobalID": "fdbd1859-6a2d-45fb-a3dd-4663f8a71fd8",
+      "incident_uuid": "8d92c046-72b8-459f-a23e-c37f6bc7a049",
+      "incident_type": "traffic",
+      "severity": "low",
+      "status": "active",
+      "CreationDate": 1780920331450,
+      "Creator": "",
+      "EditDate": 1780920333132,
+      "Editor": "",
+      "Cluster_ID": 2,
+      "Is_Core_Point": true
+    },
+    {
+      "OBJECTID": 86,
+      "longitude": 109.1970033,
+      "latitude": 12.267928299999994,
+      "GlobalID": "dda93ebc-c95f-4ccc-bf37-203ad560d2ba",
+      "incident_uuid": "d72bce3e-8c79-477a-9c67-9060d3f2b00a",
+      "incident_type": "police",
+      "severity": "low",
+      "status": "active",
+      "CreationDate": 1780920356089,
+      "Creator": "",
+      "EditDate": 1780920357831,
+      "Editor": "",
+      "Cluster_ID": 2,
+      "Is_Core_Point": true
+    },
+    {
+      "OBJECTID": 87,
+      "longitude": 109.1970033,
+      "latitude": 12.267928299999994,
+      "GlobalID": "2fcf1372-c38f-488d-ad00-bc3eff882987",
+      "incident_uuid": "56b9ad9e-bd9c-4227-97ea-168f419c9e3b",
+      "incident_type": "hazard",
+      "severity": "low",
+      "status": "active",
+      "CreationDate": 1780920375789,
+      "Creator": "",
+      "EditDate": 1780920377088,
+      "Editor": "",
+      "Cluster_ID": 2,
+      "Is_Core_Point": true
+    },
+    {
+      "OBJECTID": 88,
+      "longitude": 109.1970033,
+      "latitude": 12.267928299999994,
+      "GlobalID": "6aa44c83-3a1e-4a11-990b-426d58bbc900",
+      "incident_uuid": "d28258fd-ce7f-4c04-a1dd-69b8497d9cea",
+      "incident_type": "crash",
+      "severity": "medium",
+      "status": "active",
+      "CreationDate": 1780920396638,
+      "Creator": "",
+      "EditDate": 1780920397738,
+      "Editor": "",
+      "Cluster_ID": 2,
+      "Is_Core_Point": true
+    },
+    {
+      "OBJECTID": 90,
+      "longitude": 109.1980883,
+      "latitude": 12.27336829999999,
+      "GlobalID": "f6ba3419-6f83-4f29-bcbb-b5213b634606",
+      "incident_uuid": "09e73511-e921-4e4d-a5bd-5ca38cf3e07b",
+      "incident_type": "police",
+      "severity": "low",
+      "status": "active",
+      "CreationDate": 1780920482754,
+      "Creator": "",
+      "EditDate": 1780920485129,
+      "Editor": "",
+      "Cluster_ID": 3,
+      "Is_Core_Point": true
+    },
+    {
+      "OBJECTID": 91,
+      "longitude": 109.1980883,
+      "latitude": 12.27336829999999,
+      "GlobalID": "90d7338c-b916-4810-ba5f-391e07b8512f",
+      "incident_uuid": "ef86d773-a782-4fce-8fac-c6cc0ffe9761",
+      "incident_type": "hazard",
+      "severity": "medium",
+      "status": "active",
+      "CreationDate": 1780920501313,
+      "Creator": "",
+      "EditDate": 1780920502035,
+      "Editor": "",
+      "Cluster_ID": 3,
+      "Is_Core_Point": true
+    },
+    {
+      "OBJECTID": 92,
+      "longitude": 109.1980883,
+      "latitude": 12.27336829999999,
+      "GlobalID": "bf86147a-ef2f-4981-947e-ca4b4652659e",
+      "incident_uuid": "5f038d76-393a-424b-841c-41f7f84b8493",
+      "incident_type": "police",
+      "severity": "low",
+      "status": "active",
+      "CreationDate": 1780920633142,
+      "Creator": "",
+      "EditDate": 1780920634925,
+      "Editor": "",
+      "Cluster_ID": 3,
+      "Is_Core_Point": true
+    },
+    {
+      "OBJECTID": 93,
+      "longitude": 109.1980883,
+      "latitude": 12.27336829999999,
+      "GlobalID": "c3bb0771-32bb-4fa8-9f6b-64998465245c",
+      "incident_uuid": "9c884bd4-b471-43c4-912f-320599e093d1",
+      "incident_type": "camera",
+      "severity": "low",
+      "status": "active",
+      "CreationDate": 1780920694200,
+      "Creator": "",
+      "EditDate": 1780920695608,
+      "Editor": "",
+      "Cluster_ID": 3,
+      "Is_Core_Point": true
+    },
+    {
+      "OBJECTID": 94,
+      "longitude": 109.1980883,
+      "latitude": 12.27336829999999,
+      "GlobalID": "f02e3cf7-e3d6-4b11-bad7-b095d8f6da1c",
+      "incident_uuid": "c31cef0f-805d-4881-8c67-21bbf5b5b83d",
+      "incident_type": "crash",
+      "severity": "low",
+      "status": "active",
+      "CreationDate": 1780920828774,
+      "Creator": "",
+      "EditDate": 1780920830523,
+      "Editor": "",
+      "Cluster_ID": 3,
+      "Is_Core_Point": true
+    },
+    {
+      "OBJECTID": 95,
+      "longitude": 109.18903,
+      "latitude": 12.247208299999999,
+      "GlobalID": "da208745-a2d7-4a42-b557-f45fc76f2bbf",
+      "incident_uuid": "533b523c-c7c5-409a-bd15-0e8c5fe82eb1",
+      "incident_type": "crash",
+      "severity": "high",
+      "status": "active",
+      "CreationDate": 1780921904806,
+      "Creator": "",
+      "EditDate": 1780921906880,
+      "Editor": "",
+      "Cluster_ID": 4,
+      "Is_Core_Point": true
+    },
+    {
+      "OBJECTID": 96,
+      "longitude": 109.18903,
+      "latitude": 12.247208299999999,
+      "GlobalID": "8f5587ee-b645-4e60-b029-7c6cfab38110",
+      "incident_uuid": "14da7b53-3f34-4cda-835c-e343e78edb9f",
+      "incident_type": "police",
+      "severity": "medium",
+      "status": "active",
+      "CreationDate": 1780921928356,
+      "Creator": "",
+      "EditDate": 1780921929820,
+      "Editor": "",
+      "Cluster_ID": 4,
+      "Is_Core_Point": true
+    },
+    {
+      "OBJECTID": 97,
+      "longitude": 109.18903,
+      "latitude": 12.247208299999999,
+      "GlobalID": "93b03c1c-d761-4fbb-a5f1-4d0a5d7378da",
+      "incident_uuid": "c24076dd-fef2-43e9-890b-e868865b5d0c",
+      "incident_type": "crash",
+      "severity": "high",
+      "status": "active",
+      "CreationDate": 1780922026059,
+      "Creator": "",
+      "EditDate": 1780922027646,
+      "Editor": "",
+      "Cluster_ID": 4,
+      "Is_Core_Point": true
+    },
+    {
+      "OBJECTID": 98,
+      "longitude": 109.189695,
+      "latitude": 12.246766699999997,
+      "GlobalID": "79273399-00de-4c57-b0d1-109eb6c04901",
+      "incident_uuid": "f1ee0a57-428e-4109-9755-56e4cc898dae",
+      "incident_type": "traffic",
+      "severity": "medium",
+      "status": "active",
+      "CreationDate": 1780922106768,
+      "Creator": "",
+      "EditDate": 1780922108291,
+      "Editor": "",
+      "Cluster_ID": 5,
+      "Is_Core_Point": true
+    },
+    {
+      "OBJECTID": 100,
+      "longitude": 109.1783202,
+      "latitude": 12.284502299999996,
+      "GlobalID": "f21a7e88-ed71-40fc-8b76-b559dc1d548d",
+      "incident_uuid": "f3d48ec2-4ec8-4d7b-8433-8bf1dd066938",
+      "incident_type": "camera",
+      "severity": "low",
+      "status": "active",
+      "CreationDate": 1780945072552,
+      "Creator": "",
+      "EditDate": 1780945074263,
+      "Editor": "",
+      "Cluster_ID": -1,
+      "Is_Core_Point": false
+    },
+    {
+      "OBJECTID": 102,
+      "longitude": 109.1783724,
+      "latitude": 12.2845003,
+      "GlobalID": "9cab96b3-5f71-4d3c-9c97-988831a57e07",
+      "incident_uuid": "a1f4e9a5-b70c-46ae-a194-de3b6a977134",
+      "incident_type": "camera",
+      "severity": "medium",
+      "status": "active",
+      "CreationDate": 1780945470480,
+      "Creator": "",
+      "EditDate": 1780945471661,
+      "Editor": "",
+      "Cluster_ID": 6,
+      "Is_Core_Point": true
+    },
+    {
+      "OBJECTID": 103,
+      "longitude": 109.1784106,
+      "latitude": 12.284519800000002,
+      "GlobalID": "bca9e04f-9a06-40dc-a1f8-04a6a55bac4b",
+      "incident_uuid": "352e472d-a50f-40a9-af98-93f5d17c8465",
+      "incident_type": "traffic",
+      "severity": "low",
+      "status": "active",
+      "CreationDate": 1780945538619,
+      "Creator": "",
+      "EditDate": 1780945540373,
+      "Editor": "",
+      "Cluster_ID": -1,
+      "Is_Core_Point": false
+    },
+    {
+      "OBJECTID": 104,
+      "longitude": 109.1786009,
+      "latitude": 12.284488199999993,
+      "GlobalID": "83c113cf-9e9e-45fa-9eaf-b3c70ea1dc4f",
+      "incident_uuid": "ef7f890b-0b60-453d-942b-71e3f4c385e9",
+      "incident_type": "police",
+      "severity": "low",
+      "status": "active",
+      "CreationDate": 1780945605407,
+      "Creator": "",
+      "EditDate": 1780945606539,
+      "Editor": "",
+      "Cluster_ID": -1,
+      "Is_Core_Point": false
+    },
+    {
+      "OBJECTID": 105,
+      "longitude": 109.1783312,
+      "latitude": 12.28452060000001,
+      "GlobalID": "21c2b4b1-4f00-4eb3-9311-7174225b8b0d",
+      "incident_uuid": "2d7503a2-432b-4877-9684-595af20de624",
+      "incident_type": "traffic",
+      "severity": "low",
+      "status": "active",
+      "CreationDate": 1780945751071,
+      "Creator": "",
+      "EditDate": 1780945752169,
+      "Editor": "",
+      "Cluster_ID": -1,
+      "Is_Core_Point": false
+    },
+    {
+      "OBJECTID": 109,
+      "longitude": 109.189695,
+      "latitude": 12.246766699999997,
+      "GlobalID": "add8ac4b-f7ed-438d-920f-29ea5f65d8fe",
+      "incident_uuid": "75192136-5d81-43b2-a64f-d1b0fc19d791",
+      "incident_type": "traffic",
+      "severity": "medium",
+      "status": "active",
+      "CreationDate": 1780946219971,
+      "Creator": "",
+      "EditDate": 1780946221029,
+      "Editor": "",
+      "Cluster_ID": 5,
+      "Is_Core_Point": true
+    },
+    {
+      "OBJECTID": 110,
+      "longitude": 109.189695,
+      "latitude": 12.246766699999997,
+      "GlobalID": "b1ae1af8-3437-4d18-82a2-97d85ffc316b",
+      "incident_uuid": "8c89f11e-c254-4495-9e29-e5beb8ed53c8",
+      "incident_type": "police",
+      "severity": "low",
+      "status": "active",
+      "CreationDate": 1780946262782,
+      "Creator": "",
+      "EditDate": 1780946264683,
+      "Editor": "",
+      "Cluster_ID": 5,
+      "Is_Core_Point": true
+    },
+    {
+      "OBJECTID": 111,
+      "longitude": 109.189695,
+      "latitude": 12.246766699999997,
+      "GlobalID": "99c57c0f-98ac-41f4-ae82-676496940aa8",
+      "incident_uuid": "ad952bf8-e196-4f2d-8707-e68980f029a4",
+      "incident_type": "police",
+      "severity": "low",
+      "status": "active",
+      "CreationDate": 1780946271328,
+      "Creator": "",
+      "EditDate": 1780946272691,
+      "Editor": "",
+      "Cluster_ID": 5,
+      "Is_Core_Point": true
+    },
+    {
+      "OBJECTID": 112,
+      "longitude": 109.1783747,
+      "latitude": 12.284496299999997,
+      "GlobalID": "6ae3d2b4-7a0a-493d-adb4-894bc27ea631",
+      "incident_uuid": "2b7dccdf-9b78-4fef-8bb8-a4e17929a28c",
+      "incident_type": "crash",
+      "severity": "medium",
+      "status": "active",
+      "CreationDate": 1780946361331,
+      "Creator": "",
+      "EditDate": 1780946362660,
+      "Editor": "",
+      "Cluster_ID": 6,
+      "Is_Core_Point": true
+    },
+    {
+      "OBJECTID": 113,
+      "longitude": 109.1783832,
+      "latitude": 12.284502899999994,
+      "GlobalID": "e23cdb2c-4f83-444e-bc30-e02f1aaa7302",
+      "incident_uuid": "639bb3ab-5996-468d-9e85-4f5cfc597a55",
+      "incident_type": "police",
+      "severity": "low",
+      "status": "active",
+      "CreationDate": 1780946535582,
+      "Creator": "",
+      "EditDate": 1780946536774,
+      "Editor": "",
+      "Cluster_ID": 6,
+      "Is_Core_Point": true
+    },
+    {
+      "OBJECTID": 114,
+      "longitude": 109.1784299,
+      "latitude": 12.284418899999993,
+      "GlobalID": "9884e5f5-f7e8-41ba-a243-ca72ead3927b",
+      "incident_uuid": "b224c07e-59cf-488e-ba25-354a30d54b67",
+      "incident_type": "hazard",
+      "severity": "low",
+      "status": "active",
+      "CreationDate": 1781016733362,
+      "Creator": "",
+      "EditDate": 1781016734958,
+      "Editor": "",
+      "Cluster_ID": -1,
+      "Is_Core_Point": false
+    },
+    {
+      "OBJECTID": 115,
+      "longitude": 109.1785455,
+      "latitude": 12.284336399999999,
+      "GlobalID": "6f5b8efd-920e-4432-a333-0c41b0e76134",
+      "incident_uuid": "39238a7b-b102-4333-bd5b-0f9c5eb5dfcd",
+      "incident_type": "police",
+      "severity": "low",
+      "status": "active",
+      "CreationDate": 1781017085613,
+      "Creator": "",
+      "EditDate": 1781017087090,
+      "Editor": "",
+      "Cluster_ID": -1,
+      "Is_Core_Point": false
+    },
+    {
+      "OBJECTID": 116,
+      "longitude": 109.22144400000002,
+      "latitude": 12.150888999999998,
+      "GlobalID": "63fa697b-e636-41b9-841e-4db549d0b13f",
+      "incident_uuid": "97cdd318-2e9a-42bc-b720-7dae9e5b8227",
+      "incident_type": "traffic",
+      "severity": "high",
+      "status": "active",
+      "CreationDate": 1781299322660,
+      "Creator": "",
+      "EditDate": 1781310051055,
+      "Editor": "",
+      "Cluster_ID": -1,
+      "Is_Core_Point": false
+    }
+  ]
+}

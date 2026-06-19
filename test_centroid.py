@@ -71,7 +71,7 @@ def main():
         print(sample_json)
     
     # Lưu full response
-    output_file = "output/test_centroid_response.json"
+    output_file = "outputs/test_centroid_response.json"
     with open(output_file, 'w', encoding='utf-8') as f:
         json.dump({
             "status": "success",
