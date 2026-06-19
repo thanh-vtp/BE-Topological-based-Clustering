@@ -8,7 +8,7 @@ from tabulate import tabulate
 import os
 
 # Tạo thư mục output nếu chưa có
-OUTPUT_DIR = "output"
+OUTPUT_DIR = "outputs"
 os.makedirs(OUTPUT_DIR, exist_ok=True)
 
 # Lấy dữ liệu từ ArcGIS
