@@ -8,18 +8,18 @@ __pycache__/
 
 
 # markdown folder
-markdown/
+# markdown/
 
 # file bao cao 
-chuyen-de/
+# chuyen-de/
 
 # file report
-API_RESPONSE_GUIDE.md
-CHANGELOG_v2.2.md
-CHANGELOG_v2.3.md
-CHANGELOG_v2.4.md
-CHANGELOG_v2.5_FINAL.md
-IMPROVEMENTS.md
-POLYGON_FIX_v2.3.1.md
-PRODUCTION_GUIDE_v2.5.1.md
-README_v2.2.md
+# API_RESPONSE_GUIDE.md
+# CHANGELOG_v2.2.md
+# CHANGELOG_v2.3.md
+# CHANGELOG_v2.4.md
+# CHANGELOG_v2.5_FINAL.md
+# IMPROVEMENTS.md
+# POLYGON_FIX_v2.3.1.md
+# PRODUCTION_GUIDE_v2.5.1.md
+# README_v2.2.md

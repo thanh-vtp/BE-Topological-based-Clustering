@@ -1,0 +1,1287 @@
+================================================================================
+                    BÁO CÁO CHUYÊN ĐỀ
+                    PHÂN TÍCH DỮ LIỆU GIAO THÔNG
+                    PHƯƠNG PHÁP DBSCAN CLUSTERING
+================================================================================
+
+Tác giả: Võ Trần Phương Thanh
+Mã sinh viên: [Điền vào]
+Ngày hoàn thành: Tháng 6, 2026
+Lớp: [Điền vào]
+Giáo viên hướng dẫn: [Điền vào]
+
+================================================================================
+                            MỤC LỤC
+================================================================================
+
+BẢNG A: DANH SÁCH TỪ VIẾT TẮT
+BẢNG B: KÝ HIỆU VÀ Ý NGHĨA THAM SỐ
+
+1. GIỚI THIỆU CHUNG
+   1.1. Bối cảnh bài toán
+   1.2. Vấn đề cần giải quyết
+   1.3. Giải pháp đề xuất
+
+2. CƠ SỞ LÝ THUYẾT: DBSCAN CLUSTERING
+   2.1. Khái niệm cơ bản
+   2.2. Phân loại điểm dữ liệu
+   2.3. Thuật toán DBSCAN
+   2.4. Ưu điểm của DBSCAN
+   2.5. Nhược điểm của DBSCAN
+
+3. HỆ THỐNG XỬ LÝ DỮ LIỆU
+   3.1. Tổng quan hệ thống
+   3.2. Source dữ liệu
+   3.3. Các thành phần phần mềm
+
+4. THUẬT TOÁN DBSCAN TRONG ỨNG DỤNG
+   4.1. Hàm dbscan_clustering()
+   4.2. Hàm auto_tune_eps()
+   4.3. Hàm create_cluster_polygons()
+
+5. LUỒNG XỬ LÝ DỮ LIỆU
+   5.1. Flow trong main.py (API Endpoint)
+   5.2. Chi tiết hàm create_cluster_polygons()
+
+6. KẾT QUẢ THỰC NGHIỆM
+   6.1. Dữ liệu thực tế
+   6.2. Kết quả clustering
+   6.3. Chi tiết các cluster
+   6.4. Phân tích kết quả
+   6.5. So sánh với các giá trị tham khảo
+
+7. SO SÁNH CÁC PHƯƠNG PHÁP
+   7.1. DBSCAN vs K-Means
+   7.2. DBSCAN vs Hierarchical Clustering
+   7.3. DBSCAN vs OPTICS
+
+8. KẾT LUẬN VÀ HƯỚNG PHÁT TRIỂN
+   8.1. Kết luận
+   8.2. Ưu điểm của hệ thống
+   8.3. Hạn chế
+   8.4. Hướng phát triển
+
+9. TÀI LIỆU THAM KHẢO
+
+PHỤ LỤC A: OUTPUT API MẪU (JSON)
+PHỤ LỤC B: HƯỚNG DẪN FRONTEND SỬ DỤNG
+PHỤ LỤC C: HÌNH ẢNH MINH HỌA
+PHỤ LỤC D: CODE FRONTEND CHI TIẾT (Flutter)
+
+================================================================================
+                    BẢNG CÁC TỪ VIẾT TẮT
+================================================================================
+
+Bảng A: Danh sách từ viết tắt sử dụng trong báo cáo
+--------------------------------------------------------------------------------
+| STT | Từ viết tắt | Tên đầy đủ (Tiếng Anh)                         | Nghĩa Tiếng Việt                        |
+|-----|-------------|--------------------------------------------------|-----------------------------------------|
+|  1  | DBSCAN      | Density-Based Spatial Clustering of              | Phân cụm không gian dựa trên mật độ    |
+|     |             | Applications with Noise                          | có xử lý nhiễu                          |
+|-----|-------------|--------------------------------------------------|-----------------------------------------|
+|  2  | API         | Application Programming Interface               | Giao diện lập trình ứng dụng           |
+|-----|-------------|--------------------------------------------------|-----------------------------------------|
+|  3  | GIS         | Geographic Information System                   | Hệ thống thông tin địa lý              |
+|-----|-------------|--------------------------------------------------|-----------------------------------------|
+|  4  | WGS84       | World Geodetic System 1984                      | Hệ tọa độ địa lý thế giới 1984         |
+|-----|-------------|--------------------------------------------------|-----------------------------------------|
+|  5  | WKID        | Well-Known ID                                   | Mã định danh hệ tọa độ                 |
+|-----|-------------|--------------------------------------------------|-----------------------------------------|
+|  6  | JSON        | JavaScript Object Notation                      | Định dạng dữ liệu JavaScript           |
+|-----|-------------|--------------------------------------------------|-----------------------------------------|
+|  7  | REST        | Representational State Transfer                 | Kiến trúc truyền trạng thái            |
+|-----|-------------|--------------------------------------------------|-----------------------------------------|
+|  8  | HTTP        | Hypertext Transfer Protocol                     | Giao thức truyền siêu văn bản          |
+|-----|-------------|--------------------------------------------------|-----------------------------------------|
+|  9  | GPS         | Global Positioning System                       | Hệ thống định vị toàn cầu              |
+|-----|-------------|--------------------------------------------------|-----------------------------------------|
+| 10  | ML          | Machine Learning                                | Học máy                                 |
+|-----|-------------|--------------------------------------------------|-----------------------------------------|
+| 11  | HDBSCAN     | Hierarchical Density-Based Spatial Clustering   | Phân cụm theo mật độ theo cấp bậc      |
+|     |             | of Applications with Noise                      |                                         |
+|-----|-------------|--------------------------------------------------|-----------------------------------------|
+| 12  | OPTICS      | Ordering Points To Identify the Clustering      | Thuật toán xác định cấu trúc cụm       |
+|     |             | Structure                                        | theo thứ tự điểm                        |
+|-----|-------------|--------------------------------------------------|-----------------------------------------|
+| 13  | UUID        | Universally Unique Identifier                   | Mã định danh duy nhất toàn cầu         |
+|-----|-------------|--------------------------------------------------|-----------------------------------------|
+| 14  | UI          | User Interface                                  | Giao diện người dùng                   |
+|-----|-------------|--------------------------------------------------|-----------------------------------------|
+| 15  | SDK         | Software Development Kit                        | Bộ công cụ phát triển phần mềm         |
+|-----|-------------|--------------------------------------------------|-----------------------------------------|
+| 16  | URL         | Uniform Resource Locator                        | Địa chỉ tài nguyên thống nhất          |
+|-----|-------------|--------------------------------------------------|-----------------------------------------|
+| 17  | NaN         | Not a Number                                    | Không phải số (giá trị thiếu)          |
+|-----|-------------|--------------------------------------------------|-----------------------------------------|
+| 18  | ORM         | Object Relational Mapping                       | Ánh xạ quan hệ đối tượng               |
+|-----|-------------|--------------------------------------------------|-----------------------------------------|
+| 19  | CSV         | Comma-Separated Values                          | Định dạng dữ liệu phân cách bởi dấu phẩy|
+|-----|-------------|--------------------------------------------------|-----------------------------------------|
+| 20  | PNG         | Portable Network Graphics                       | Định dạng ảnh mạng di động              |
+--------------------------------------------------------------------------------
+
+================================================================================
+              BẢNG KÝ HIỆU VÀ Ý NGHĨA THAM SỐ
+================================================================================
+
+Bảng B: Danh sách tham số và ký hiệu toán học sử dụng trong thuật toán
+
+--------------------------------------------------------------------------------
+| STT | Ký hiệu / Tham số       | Đơn vị     | Ý nghĩa                          | Giá trị trong hệ thống        |
+|-----|-------------------------|------------|----------------------------------|-------------------------------|
+|  1  | ε (epsilon / eps)       | độ (°)     | Bán kính lân cận                 | 0.00002 (~2 mét)              |
+|     |                         |            | Khoảng cách tối đa giữa 2 điểm  | Max: 0.005 (~500 mét)         |
+|     |                         |            | trong cùng một cụm              |                               |
+|-----|-------------------------|------------|----------------------------------|-------------------------------|
+|  2  | MinPts (min_samples)    | điểm       | Số điểm tối thiểu trong ε        | 2                             |
+|     |                         |            | để một điểm là core point       |                               |
+|-----|-------------------------|------------|----------------------------------|-------------------------------|
+|  3  | N(ε, p)                 | -          | Tập lân cận epsilon của điểm p   | -                             |
+|     |                         |            | = { q | dist(p,q) ≤ ε }          |                               |
+|-----|-------------------------|------------|----------------------------------|-------------------------------|
+|  4  | n                       | điểm       | Tổng số điểm dữ liệu             | 66                            |
+|-----|-------------------------|------------|----------------------------------|-------------------------------|
+|  5  | d (distance)            | mét (m)    | Khoảng cách Haversine giữa       | -                             |
+|     |                         |            | 2 điểm trên bề mặt Trái Đất      |                               |
+|-----|-------------------------|------------|----------------------------------|-------------------------------|
+|  6  | R                       | mét (m)    | Bán kính Trái Đất                | 6,371,000 m                   |
+|-----|-------------------------|------------|----------------------------------|-------------------------------|
+|  7  | φ (phi / lat)           | độ (°)     | Vĩ độ (Latitude)                 | ~12.2° (khu vực bản đồ)       |
+|-----|-------------------------|------------|----------------------------------|-------------------------------|
+|  8  | λ (lambda / lng)        | độ (°)     | Kinh độ (Longitude)              | ~109.2° (khu vực bản đồ)      |
+|-----|-------------------------|------------|----------------------------------|-------------------------------|
+|  9  | Cluster_ID              | int        | ID của cụm mà điểm thuộc về      | 0..6 (hợp lệ), -1 (noise)    |
+|-----|-------------------------|------------|----------------------------------|-------------------------------|
+| 10  | Is_Core_Point           | bool       | Điểm có phải core point không    | True / False                  |
+|-----|-------------------------|------------|----------------------------------|-------------------------------|
+| 11  | centroid (C)            | (°, °)     | Tọa độ trung tâm của cụm         | (lat, lng) trung bình          |
+|     |                         |            | C = (mean(lat), mean(lng))       |                               |
+|-----|-------------------------|------------|----------------------------------|-------------------------------|
+| 12  | display_radius_m (r_d)  | mét (m)    | Bán kính hiển thị trực quan      | min(P80%, avg×1.5), min=50m   |
+|     |                         |            | Dùng để vẽ Circle trên bản đồ   |                               |
+|-----|-------------------------|------------|----------------------------------|-------------------------------|
+| 13  | impact_radius_m (r_i)   | mét (m)    | Bán kính ảnh hưởng               | max(distances), min=100m      |
+|     |                         |            | Tham khảo cho route avoidance    |                               |
+|-----|-------------------------|------------|----------------------------------|-------------------------------|
+| 14  | avg_radius_m (r_avg)    | mét (m)    | Bán kính trung bình              | mean(distances)               |
+|     |                         |            | Khoảng cách TB từ centroid       |                               |
+|-----|-------------------------|------------|----------------------------------|-------------------------------|
+| 15  | density (ρ)             | incidents  | Mật độ sự cố trong cụm           | ρ = n / (π × r_d²)            |
+|     |                         | /km²       | Đơn vị: incidents/km²            | Ví dụ: 2291.83 /km²           |
+|-----|-------------------------|------------|----------------------------------|-------------------------------|
+| 16  | P80                     | mét (m)    | Percentile thứ 80 của khoảng cách| -                             |
+|     |                         |            | từ centroid đến các điểm trong cụm|                              |
+|-----|-------------------------|------------|----------------------------------|-------------------------------|
+| 17  | k-distance(p)           | độ (°)     | Khoảng cách từ điểm p đến        | -                             |
+|     |                         |            | điểm láng giềng thứ k            |                               |
+|-----|-------------------------|------------|----------------------------------|-------------------------------|
+| 18  | percentile              | %          | Ngưỡng phần trăm để chọn eps     | 70% (auto_tune_eps)           |
+|-----|-------------------------|------------|----------------------------------|-------------------------------|
+| 19  | silhouette_score (S)    | -          | Chỉ số đánh giá chất lượng cụm   | 0.9290 (kết quả thực nghiệm)  |
+|     |                         |            | S ∈ [-1, 1], gần 1 là tốt nhất  |                               |
+|-----|-------------------------|------------|----------------------------------|-------------------------------|
+| 20  | noise_ratio             | %          | Tỷ lệ điểm nhiễu / tổng điểm    | 28.79% (kết quả thực nghiệm)  |
+|-----|-------------------------|------------|----------------------------------|-------------------------------|
+| 21  | aspect_ratio            | -          | Tỷ lệ chiều dài / chiều rộng     | >3: linear, <2: compact       |
+|     |                         |            | của bounding box cụm             |                               |
+|-----|-------------------------|------------|----------------------------------|-------------------------------|
+| 22  | severity                | -          | Mức độ nghiêm trọng của cụm      | "high" / "medium" / "low"     |
+|     |                         |            | Dựa trên incident_count chính    |                               |
+|-----|-------------------------|------------|----------------------------------|-------------------------------|
+| 23  | cluster_type            | -          | Hình dạng hình học của cụm       | compact / linear / dispersed  |
+|-----|-------------------------|------------|----------------------------------|-------------------------------|
+| 24  | bbox                    | (°,°,°,°)  | Bounding box của cụm             | {xmin, ymin, xmax, ymax}      |
+|     |                         |            | Hình chữ nhật bao quanh cụm      |                               |
+|-----|-------------------------|------------|----------------------------------|-------------------------------|
+| 25  | polygon                 | [(°,°)...] | Tập hợp tọa độ tạo thành ranh    | Convex Hull, khép kín         |
+|     |                         |            | giới của cụm (Convex Hull)       | [lng, lat] counter-clockwise  |
+--------------------------------------------------------------------------------
+
+Ghi chú:
+- Tọa độ sử dụng định dạng [longitude, latitude] (x, y) theo chuẩn WGS84
+- Đơn vị góc: Độ thập phân (Decimal Degrees)
+- Khoảng cách: Công thức Haversine, đơn vị mét (m)
+- Diện tích: Tính từ display_radius_m, đơn vị km²
+
+================================================================================
+1. GIỚI THIỆU CHUNG
+================================================================================
+
+1.1. Bối cảnh bài toán
+
+Trong hệ thống Smart Route Finder, việc phát hiện và phân tích các điểm tai nạn
+giao thông là rất quan trọng. Các điểm tai nạn thường xuất hiện tập trung theo
+không gian, tạo thành các "hotspot" nguy hiểm. Việc phát hiện các hotspot này
+giúp:
+
+- Cảnh báo người dùng khi đi vào khu vực nguy hiểm
+- Đề xuất route tránh khu vực tai nạn
+- Hỗ trợ cơ quan chức năng trong công tác quản lý giao thông
+
+1.2. Vấn đề cần giải quyết
+
+- Làm thế nào để tự động phát hiện các cụm điểm tai nạn từ dữ liệu lịch sử?
+- Làm thế nào để phân biệt giữa các cụm thực sự và điểm dữ liệu phân tán?
+- Làm thế nào để đánh giá chất lượng của các cụm được phát hiện?
+
+1.3. Giải pháp đề xuất
+
+Áp dụng thuật toán DBSCAN (Density-Based Spatial Clustering of Applications 
+with Noise) - một phương pháp phân cụm dựa trên mật độ, có khả năng:
+
+- Tự động xác định số lượng cụm (không cần chỉ định trước)
+- Phát hiện và loại bỏ nhiễu (outliers)
+- Xác định các cụm có hình dạng bất kỳ
+
+================================================================================
+2. CƠ SỞ LÝ THUYẾT: DBSCAN CLUSTERING
+================================================================================
+
+2.1. Khái niệm cơ bản
+
+DBSCAN là một thuật toán phân cụm dựa trên mật độ, hoạt động dựa trên hai tham 
+số chính:
+
+a) Epsilon (ε - epsilon): Bán kính lân cận
+   - Khoảng cách tối đa giữa hai điểm để được coi là "gần nhau"
+   - Đơn vị: độ (đối với tọa độ WGS84)
+   - Ví dụ: ε ≈ 0.00002 tương đương ~2 mét
+
+b) MinPts (min_samples): Số điểm tối thiểu
+   - Số lượng điểm tối thiểu trong bán kính ε để tạo thành một cụm
+   - Quy tắc: MinPts ≥ dim + 1 (với dim là số chiều)
+   - Trong ứng dụng: MinPts = 2 (để phát hiện cụm nhỏ)
+
+2.2. Phân loại điểm dữ liệu
+
+Trong DBSCAN, mỗi điểm được phân loại thành 3 loại:
+
+a) Core Point (điểm lõi):
+   - Có ít nhất MinPts điểm (bao gồm chính nó) trong bán kính ε
+   - Là "trung tâm" của một cụm
+   - Có thể mở rộng cụm từ điểm này
+
+b) Border Point (điểm biên):
+   - Nằm trong bán kính ε của một core point
+   - Nhưng không đủ MinPts điểm xung quanh
+   - Thuộc cụm nhưng không thể mở rộng cụm
+
+c) Noise Point (điểm nhiễu):
+   - Không phải core point hay border point
+   - Được coi là outliers
+   - Không thuộc bất kỳ cụm nào
+
+Hình 2.1: Phân loại điểm trong DBSCAN
+-------------------------------------------------------
+|                                                      |
+|  Core Point (●)   Border Point (○)   Noise Point (×)|
+|                                                      |
+|      ●●●●●                                          |
+|    ●       ●                                        |
+|   ●    ○    ●                                       |
+|    ●       ●                                        |
+|      ●●●●●       ○                                  |
+|                                      ×      ×       |
+|                                         ×           |
+|                                                      |
+-------------------------------------------------------
+
+2.3. Thuật toán DBSCAN
+
+Thuật toán DBSCAN hoạt động theo các bước sau:
+
+Bước 1: Khởi tạo tất cả điểm là "unvisited"
+
+Bước 2: Với mỗi điểm P chưa được duyệt:
+   - Nếu P là noise point, đánh dấu là noise
+   - Nếu P là core point:
+     * Tạo một cụm mới với P
+     * Tìm tất cả các điểm lân cận (neighborhood)
+     * Mở rộng cụm từ các điểm này
+
+Bước 3: Mở rộng cụm:
+   - Với mỗi điểm Q trong neighborhood của P:
+     * Nếu Q chưa được duyệt:
+       - Đánh dấu là đã duyệt
+       - Nếu Q là core point: thêm neighborhood của Q vào cụm
+       - Thêm Q vào cụm
+
+Bước 4: Lặp lại Bước 3 cho đến khi không thể mở rộng cụm
+
+Bước 5: Lặp lại Bước 2 cho đến khi tất cả điểm được duyệt
+
+2.4. Ưu điểm của DBSCAN
+
+a) Không cần biết trước số lượng cụm:
+   - Khác với K-Means cần chỉ định K
+   - Số lượng cụm được xác định tự động dựa trên mật độ
+
+b) Phát hiện noise/outliers:
+   - Tự động loại bỏ các điểm không thuộc cụm nào
+   - Không ảnh hưởng đến kết quả phân cụm
+
+c) Xử lý hình dạng bất kỳ:
+   - Không bị giới hạn bởi hình dạng hình học
+   - Có thể phát hiện các cụm lồi, lõm, hoặc dạng chuỗi
+
+d) Robust với outliers:
+   - Outliers không kéo centroid ra xa
+   - Không tạo cụm giả do outliers
+
+2.5. Nhược điểm của DBSCAN
+
+a) Cần tinh chỉnh tham số ε và MinPts:
+   - Nếu ε quá nhỏ: nhiều điểm bị coi là noise
+   - Nếu ε quá lớn: các cụm bị gộp chung
+
+b) Không hiệu quả với dữ liệu có mật độ thay đổi mạnh:
+   - Cùng một ε không phù hợp cho mọi vùng
+   - Có thể cần sử dụng HDBSCAN (Hierarchical DBSCAN)
+
+c) Hiệu suất với dữ liệu lớn:
+   - Độ phức tạp: O(n²) với n là số điểm
+   - Cần tối ưu hóa cho dữ liệu lớn
+
+================================================================================
+3. HỆ THỐNG XỬ LÝ DỮ LIỆU
+================================================================================
+
+3.1. Tổng quan hệ thống
+
+Hệ thống xử lý dữ liệu giao thông bao gồm 3 thành phần chính:
+
++------------------+     +------------------+     +------------------+
+|                  |     |                  |     |                  |
+|  ArcGIS Feature  | --> |   Python API     | --> |    Flutter App   |
+|   Service        |     |   (Backend)      |     |   (Frontend)     |
+|                  |     |                  |     |                  |
++------------------+     +------------------+     +------------------+
+
+3.2. Source dữ liệu
+
+Dữ liệu được lấy từ ArcGIS Feature Service với các thông tin:
+
+- OBJECTID: ID duy nhất của sự cố
+- longitude, latitude: Tọa độ (WGS84 - WKID: 4326)
+- incident_type: Loại sự cố (crash, traffic, police, hazard, closure, camera)
+- severity: Mức độ nghiêm trọng (low, medium, high)
+- status: Trạng thái (active, fake)
+- CreationDate, EditDate: Thời gian tạo/sửa
+
+3.3. Các thành phần phần mềm
+
+a) app/services/arcgis_service.py:
+   - fetch_data_from_arcgis(): Lấy dữ liệu từ ArcGIS
+
+b) app/dbscan_clustering.py:
+   - dbscan_clustering(): Thuật toán DBSCAN
+   - auto_tune_eps(): Tự động tìm tham số eps
+   - create_cluster_polygons(): Tạo polygon và metrics
+
+c) app/main.py:
+   - API endpoint: GET /api/cluster
+   - Xử lý request từ Flutter
+   - Trả về kết quả JSON
+
+================================================================================
+4. THUẬT TOÁN DBSCAN TRONG ỨNG DỤNG
+================================================================================
+
+4.1. Cấu trúc hàm dbscan_clustering()
+
+File: app/dbscan_clustering.py
+Function: dbscan_clustering(df, eps=0.3, min_samples=10, normalize=False)
+
+Input:
+-------
+df: pandas.DataFrame
+    - Bắt buộc có cột: 'longitude', 'latitude'
+    - Các cột khác: OBJECTID, incident_type, severity, etc.
+    
+eps: float (mặc định: 0.3)
+    - Bán kính epsilon (đơn vị: độ)
+    - Giá trị gợi ý: 0.00002 (~2 mét) đến 0.005 (~500 mét)
+    
+min_samples: int (mặc định: 10)
+    - Số điểm tối thiểu để tạo core point
+    - Giá trị gợi ý: 2 đến 5 (tùy kích thước dữ liệu)
+    
+normalize: bool (mặc định: False)
+    - Chuẩn hóa dữ liệu trước khi clustering (StandardScaler)
+
+Output:
+-------
+df_clustered: pandas.DataFrame
+    -保留 tất cả cột của df đầu vào
+    - Thêm cột: 'Cluster_ID' (int, -1 = noise)
+    - Thêm cột: 'Is_Core_Point' (bool)
+
+Ví dụ:
+-------
+df_raw = fetch_data_from_arcgis()  # 66 records
+df_clustered = dbscan_clustering(
+    df_raw, 
+    eps=0.00002,     # ~2 mét
+    min_samples=2
+)
+
+# Kết quả:
+# - df_clustered có 66 records
+# - Cluster_ID: [0, 0, 0, ..., -1, -1, 1, 1, ...]
+# - Is_Core_Point: [True, True, False, ..., False, False, True, ...]
+
+4.2. Cấu trúc hàm auto_tune_eps()
+
+Function: auto_tune_eps(df, min_samples=10, percentile=90.0)
+
+Mục đích: Tự động tìm giá trị eps tối ưu dựa trên k-distance graph
+
+Input:
+-------
+df: pandas.DataFrame
+    - Bắt buộc có cột: 'longitude', 'latitude'
+    
+min_samples: int
+    - Số láng giềng (k) để tính k-distance
+    
+percentile: float
+    - Percentile để chọn eps (mặc định: 90%)
+    - Giá trị gợi ý: 70% đến 90%
+
+Output:
+-------
+eps: float
+    - Giá trị epsilon tối ưu
+
+Thuật toán:
+-----------
+1. Tính ma trận khoảng cách giữa TẤT CẢ các điểm (n × n)
+2. Với mỗi điểm P:
+   - Tính khoảng cách từ P đến tất cả điểm khác
+   - Sắp xếp khoảng cách tăng dần
+   - Lấy khoảng cách thứ k (k = min_samples) → k-distance của P
+3. Lấy percentile của tất cả k-distances → eps
+
+Ví dụ:
+-------
+eps = auto_tune_eps(df, min_samples=2, percentile=70.0)
+# Kết quả: eps = 0.00002 (nếu dữ liệu tập trung)
+# hoặc eps = 0.00418 (nếu có điểm phân tán)
+
+4.3. Cấu trúc hàm create_cluster_polygons()
+
+Function: create_cluster_polygons(df)
+
+Mục đích: Tạo polygon bao quanh mỗi cluster và tính các metrics quan trọng
+
+Input:
+-------
+df: pandas.DataFrame
+    - Bắt buộc có cột: 'Cluster_ID', 'longitude', 'latitude'
+
+Output:
+-------
+clusters: List[Dict]
+    [
+        {
+            "cluster_id": int,
+            "incident_count": int,
+            "incident_object_ids": List[int],
+            "centroid": {"lat": float, "lng": float},
+            "display_radius_m": float,     # For visualization
+            "impact_radius_m": float,      # For routing reference
+            "avg_radius_m": float,
+            "density": float,              # incidents/km²
+            "severity": "high"|"medium"|"low",
+            "cluster_type": "compact"|"linear"|"dispersed",
+            "bbox": {"xmin": float, "ymin": float, "xmax": float, "ymax": float},
+            "polygon": List[[lng, lat], ...],  # Closed polygon
+            "geometry": {                      # ArcGIS format
+                "rings": [[...]],
+                "spatialReference": {"wkid": 4326}
+            }
+        },
+        ...
+    ]
+
+================================================================================
+5. LUỒNG XỬ LÝ DỮ LIỆU
+================================================================================
+
+5.1. Flow trong main.py (API Endpoint)
+
+Input Request:
+--------------
+GET /api/cluster?lat=12.284&lng=109.178&radius_km=1.0
+
+Parameters (không bắt buộc):
+- lat, lng: Tọa độ trung tâm (để filter trong tương lai)
+- radius_km: Bán kính tìm kiếm (km)
+
+Flow:
+-----
+1. Fetch data từ ArcGIS
+   ↓
+   df_raw = fetch_data_from_arcgis()  # 66 records
+   
+2. Auto-tune eps
+   ↓
+   eps = auto_tune_eps(df_raw, min_samples=2, percentile=70.0)
+   # Kết quả: eps = 0.00002
+   
+3. Giới hạn eps tối đa
+   ↓
+   if eps > 0.005: eps = 0.005
+   
+4. Thực hiện DBSCAN clustering
+   ↓
+   df_clustered = dbscan_clustering(df_raw, eps=eps, min_samples=2)
+   # Kết quả: 7 clusters, 19 noise points
+   
+5. Chuẩn bị dữ liệu trả về
+   ↓
+   - Replace NaN → None
+   - Convert Is_Core_Point → int
+   - Extract required columns
+   
+6. Tạo cluster polygons
+   ↓
+   cluster_polygons = create_cluster_polygons(df_clustered)
+   # Kết quả: 7 polygons với metrics
+   
+7. Trả về JSON
+   ↓
+   {
+       "status": "success",
+       "total_records": 66,
+       "clustering_info": {
+           "algorithm": "DBSCAN",
+           "n_clusters": 7,
+           "n_noise": 19,
+           "n_core_points": 47,
+           "eps": 0.00002
+       },
+       "clusters": [...],  # 7 cluster polygons
+       "data": [...]       # 66 records với Cluster_ID
+   }
+
+5.2. Chi tiết hàm create_cluster_polygons()
+
+Đối với MỖI cluster (bỏ qua cluster_id = -1):
+
+Bước 1: Tính centroid
+----------------------
+centroid_lng = mean(longitudes)
+centroid_lat = mean(latitudes)
+
+Bước 2: Tính khoảng cách từ centroid đến mỗi điểm
+--------------------------------------------------
+distances = [haversine_distance(centroid, point_i) for point_i in cluster]
+
+Bước 3: Tính 3 loại radius
+----------------------------
+a) display_radius_m: Cho visualization (Circle đẹp)
+   - Tính: min(percentile 80%, avg × 1.5)
+   - Min threshold: 50 mét
+   - Mục đích: Vẽ Circle trên bản đồ
+
+b) impact_radius_m: Cho route avoidance (reference)
+   - Tính: max(distances)
+   - Min threshold: 100 mét
+   - Mục đích: Tham khảo vùng ảnh hưởng
+
+c) avg_radius_m: Average distance (reference)
+   - Tính: mean(distances)
+
+Bước 4: Tính density (mật độ)
+------------------------------
+density = incident_count / area_km²
+- Diện tích: π × display_radius_m²
+- Đơn vị: incidents/km²
+- Min radius threshold: 50 mét (tránh density bùng nổ)
+
+Bước 5: Tính severity (mức độ nghiêm trọng)
+--------------------------------------------
+Logic ưu tiên (ưu tiên incident_count, phản ánh nghiệp vụ giao thông):
+
+  Bảng 5.1: Quy tắc phân loại severity
+  ---------------------------------------------------------------
+  | Điều kiện                                    | Severity     |
+  |----------------------------------------------|--------------|
+  | incident_count >= 10                         | "high"       |
+  | incident_count >= 5                          | "medium"     |
+  | incident_count >= 3 VÀ density >= 20         |              |
+  |   VÀ display_radius_m < 100m                 | "medium"     |
+  | Còn lại (incident_count < 5)                 | "low"        |
+  ---------------------------------------------------------------
+
+  Giải thích:
+  - "high"   : Từ 10 incidents trở lên trong cụm → hotspot nguy hiểm
+  - "medium" : 5–9 incidents, hoặc 3–4 incidents nhưng mật độ cao
+  - "low"    : Dưới 5 incidents, mật độ thấp → cần theo dõi thêm
+
+  Màu hiển thị trên bản đồ (Flutter):
+  ---------------------------------------------------------------
+  | Severity | Màu nền vùng đệm | Màu viền  | Màu badge        |
+  |----------|------------------|-----------|------------------|
+  | high     | Đỏ (opacity 25%) | Đỏ solid  | Đỏ + số trắng    |
+  | medium   | Cam (opacity 25%)| Cam solid | Cam + số trắng   |
+  | low      | Vàng (opacity 25%)| Vàng solid| Vàng + số trắng |
+  | default  | Xám (opacity 25%)| Xám solid | Xám + số trắng   |
+  ---------------------------------------------------------------
+
+Bước 6: Tính cluster_type (hình dạng)
+--------------------------------------
+aspect_ratio = max(width, height) / min(width, height)
+- aspect_ratio > 3.0 → "linear" (dọc theo đường)
+- aspect_ratio < 2.0 → "compact" (tập trung)
+- 2.0 <= ratio <= 3.0 → "dispersed" (phân tán)
+
+Bước 7: Tạo Convex Hull polygon
+--------------------------------
+a) Tính Convex Hull của các điểm
+b) Sắp xếp điểm theo thứ tự counter-clockwise từ centroid
+c) Thêm điểm đầu vào cuối để đóng polygon
+
+Hàm hỗ trợ: haversine_distance()
+--------------------------------
+Công thức Haversine:
+-------------------
+R = 6371000  # Bán kính Trái Đất (mét)
+
+lat1, lon1, lat2, lon2 = radian([lat1, lon1, lat2, lon2])
+dlat = lat2 - lat1
+dlon = lon2 - lon1
+
+a = sin²(dlat/2) + cos(lat1) × cos(lat2) × sin²(dlon/2)
+c = 2 × atan2(√a, √(1-a))
+distance = R × c
+
+================================================================================
+6. KẾT QUẢ THỰC NGHIỆM
+================================================================================
+
+6.1. Dữ liệu thực tế
+
+- Total records: 66 incidents
+- Region: Thành phố [Điền vào]
+- Time period: [Điền vào]
+- Incident types: crash, traffic, police, hazard, closure, camera
+
+6.2. Kết quả clustering
+
+Bảng 6.1: Tổng quan clustering
+-------------------------------------------------------
+| Metric                    | Value                 |
+|---------------------------|-----------------------|
+| Total records             | 66                    |
+| Number of clusters        | 7                     |
+| Number of noise points    | 19                    |
+| Number of core points     | 47                    |
+| Noise ratio               | 28.79%                |
+| Silhouette score          | 0.9290                |
+| Epsilon (ε)               | 0.00002 (~2 mét)      |
+| Min samples               | 2                     |
+-------------------------------------------------------
+
+Giải thích:
+- Silhouette score = 0.9290: Chất lượng clustering RẤT TỐT (>0.7)
+- 28.79% noise: Tỷ lệ điểm không thuộc cụm nào (phân tán)
+- 47 core points: Các điểm "trung tâm" của cụm
+
+6.3. Chi tiết các cluster
+
+Bảng 6.2: Chi tiết các cluster được phát hiện
+-------------------------------------------------------
+| Cluster | Count | Type    | Severity | Radius(m) | Density  |
+|---------|-------|---------|----------|-----------|----------|
+| 0       | 18    | compact | high     | 50/100    | 2291.83  |
+| 1       | 10    | compact | high     | 50/100    | 1273.24  |
+| 2       | 4     | compact | low      | 50/100    | 509.30   |
+| 3       | 5     | compact | medium   | 50/100    | 636.62   |
+| 4       | 3     | compact | low      | 50/100    | 381.97   |
+| 5       | 4     | compact | low      | 50/100    | 509.30   |
+| 6       | 3     | compact | low      | 50/100    | 381.97   |
+-------------------------------------------------------
+
+Ghi chú:
+- Radius: display_radius_m / impact_radius_m
+- Density: incidents/km²
+- Tất cả clusters đều là "compact" (tập trung)
+
+6.4. Phân tích kết quả
+
+a) Cluster 0 (18 incidents, high severity):
+   - Có 18 điểm tai nạn gần nhau (~2 mét)
+   - Mật độ rất cao: 2291.83 incidents/km²
+   - Đây là "hotspot" nguy hiểm nhất
+   -建议: Priority 1 - Cảnh báo và điều tra
+
+b) Cluster 1 (10 incidents, high severity):
+   - Có 10 điểm tai nạn
+   - Mật độ cao: 1273.24 incidents/km²
+   - Hotspot thứ 2
+   -建议: Priority 2
+
+c) Các cluster còn lại (3-5 incidents):
+   - Mật độ trung bình đến thấp
+   - Cần theo dõi trong thời gian dài
+
+6.5. So sánh với các giá trị tham khảo
+
+Bảng 6.3: So sánh giá trị clustering
+-------------------------------------------------------
+| Parameter | Low Value | Optimal | High Value | Effect        |
+|-----------|-----------|---------|------------|---------------|
+| ε (eps)   | 0.00001   | 0.00002 | 0.005      | Cluster size  |
+| MinPts    | 2         | 2-5     | 10+        | Cluster count |
+-------------------------------------------------------
+
+Giải thích:
+- ε quá nhỏ (< 0.00001): Nhiều điểm trở thành noise
+- ε tối ưu (~0.00002): Phù hợp với giao thông đô thị (~2 mét)
+- ε quá lớn (> 0.005): Các cụm bị gộp chung
+
+================================================================================
+7. SO SÁNH CÁC PHƯƠNG PHÁP
+================================================================================
+
+7.1. DBSCAN vs K-Means
+
+Bảng 7.1: So sánh DBSCAN và K-Means
+-------------------------------------------------------
+| Feature              | DBSCAN              | K-Means        |
+|----------------------|---------------------|----------------|
+| Số lượng cụm        | Tự động             | Phải chỉ định  |
+| Hình dạng cụm       | Bất kỳ              | Hình cầu       |
+| Phát hiện noise     | Có                  | Không          |
+| Yêu cầu tham số     | ε, MinPts           | K              |
+| Hiệu suất            | O(n²)               | O(nk)          |
+| Phù hợp dữ liệu     | Không gian          | Số chiều        |
+|--------------------------------------------------------|
+|推荐 cho ứng dụng    | ✓ YES               | ✗ NO           |
+-------------------------------------------------------
+
+Giải thích:
+- K-Means yêu cầu chỉ định K trước → Không phù hợp vì không biết trước số cụm
+- K-Means không phát hiện noise → Các điểm phân tán sẽ tạo cụm giả
+- DBSCAN tự động xác định số cụm → Phù hợp với bài toán
+
+7.2. DBSCAN vs Hierarchical Clustering
+
+Bảng 7.2: So sánh DBSCAN và Hierarchical
+-------------------------------------------------------
+| Feature              | DBSCAN              | Hierarchical   |
+|----------------------|---------------------|----------------|
+| Số lượng cụm        | Tự động             | Phải chỉ định  |
+| Thời gian chạy      | O(n²)               | O(n³)          |
+| Phát hiện noise     | Có                  | Không          |
+| Xử lý dữ liệu lớn   | Trung bình          | Kém            |
+|--------------------------------------------------------|
+|推荐 cho ứng dụng    | ✓ YES               | ✗ NO           |
+-------------------------------------------------------
+
+7.3. DBSCAN vs OPTICS
+
+Bảng 7.3: So sánh DBSCAN và OPTICS
+-------------------------------------------------------
+| Feature              | DBSCAN              | OPTICS         |
+|----------------------|---------------------|----------------|
+| Xử lý mật độ thay đổi| Không tốt           | ✓ Tốt          |
+| Tự động tham số     | Cần tinh chỉnh     | Tốt hơn        |
+| Đơn giản            | ✓ Đơn giản         | Phức tạp       |
+|--------------------------------------------------------|
+|推荐 cho ứng dụng    | ✓ YES (đơn giản)   | Optional       |
+-------------------------------------------------------
+
+Giải thích:
+- Dữ liệu giao thông có mật độ tương đối đồng đều → DBSCAN đủ tốt
+- OPTICS phức tạp hơn nhưng không cần thiết
+
+================================================================================
+8. KẾT LUẬN VÀ HƯỚNG PHÁT TRIỂN
+================================================================================
+
+8.1. Kết luận
+
+Thuật toán DBSCAN đã được triển khai thành công trong hệ thống Smart Route 
+Finder với các kết quả:
+
+1. Tự động phát hiện 7 cluster từ 66 incidents
+2. Phân loại 19 điểm là noise (phân tán)
+3. Đạt silhouette score 0.9290 (chất lượng RẤT TỐT)
+4. Cung cấp thông tin chi tiết cho frontend:
+   - centroid, radius, density, severity, cluster_type
+
+8.2. Ưu điểm của hệ thống
+
+a) Độc lập với số lượng cụm:
+   - Không cần biết trước có bao nhiêu hotspot
+   - Tự động mở rộng/ thu hẹp theo mật độ dữ liệu
+
+b) Phát hiện noise:
+   - Loại bỏ các điểm phân tán không đáng kể
+   - Tập trung vào các cụm thực sự
+
+c) Đơn giản, dễ triển khai:
+   - Chỉ cần 2 tham số (ε, MinPts)
+   - Efficient với dữ liệu trung bình
+
+d) Cung cấp đầy đủ thông tin cho frontend:
+   - Polygon, centroid, radius
+   - Density, severity, type
+
+8.3. Hạn chế
+
+a) Cần tinh chỉnh tham số:
+   - ε và MinPts cần test với từng dataset
+   - Không có giá trị mặc định phù hợp mọi trường hợp
+
+b) Không xử lý mật độ thay đổi mạnh:
+   - Nếu có vùng mật độ cao và thấp xen kẽ
+   - Có thể cần HDBSCAN
+
+c) Hiệu suất với dữ liệu lớn:
+   - O(n²) complexity
+   - Cần tối ưu hóa cho 10000+ incidents
+
+8.4. Hướng phát triển
+
+a) Tối ưu hóa:
+   - Sử dụng spatial index (R-tree, KD-tree)
+   - Batch processing cho dữ liệu lớn
+
+b) Nâng cấp thuật toán:
+   - HDBSCAN: Tự động xác định tham số
+   - OPTICS: Xử lý mật độ thay đổi
+
+c) Tính năng mở rộng:
+   - Time-based clustering (theo thời gian)
+   - Dynamic updates (incremental clustering)
+   - Real-time monitoring
+
+================================================================================
+9. TÀI LIỆU THAM KHẢO
+================================================================================
+
+[1] Ester, M., Kriegel, H.-P., Sander, J., & Xu, X. (1996). 
+    A Density-Based Algorithm for Discovering Clusters in Large Spatial 
+    Databases with Noise. Proceedings of the 2nd International Conference 
+    on Knowledge Discovery and Data Mining (KDD-96), 226-231.
+
+[2] GeeksforGeeks. (2026). DBSCAN Clustering in ML - Density-Based Clustering. 
+    Retrieved from https://www.geeksforgeeks.org/dbscan-clustering-in-ml-density-based-clustering/
+    [Accessed June 2026]
+
+[3] DataCamp. (2026). DBSCAN Clustering Algorithm Tutorial. 
+    Retrieved from https://www.datacamp.com/ko/tutorial/dbscan-clustering-algorithm
+    [Accessed June 2026]
+
+[4] ArcGIS REST API Documentation. (2026). 
+    Retrieved from https://developers.arcgis.com/rest/
+    [Accessed June 2026]
+
+[5] scikit-learn. (2026). DBSCAN - Density-Based Spatial Clustering. 
+    scikit-learn documentation. 
+    Retrieved from https://scikit-learn.org/stable/modules/generated/sklearn.cluster.DBSCAN.html
+    [Accessed June 2026]
+
+================================================================================
+                          HẾT BÁO CÁO
+================================================================================
+================================================================================
+                    PHỤ LỤC
+                    MINH HỌA OUTPUT API VÀ HÌNH ẢNH
+================================================================================
+
+PHỤ LỤC A: OUTPUT API MẪU (JSON)
+
+{
+  "status": "success",
+  "message": "Phân cụm thành công",
+  "total_records": 66,
+  "clustering_info": {
+    "algorithm": "DBSCAN",
+    "n_clusters": 7,
+    "n_noise": 19,
+    "n_core_points": 47,
+    "eps": 0.00002
+  },
+  "clusters": [
+    {
+      "cluster_id": 0,
+      "incident_count": 18,
+      "incident_object_ids": [5, 23, 24, 25, 26, 27, 29, 30, 31, 32, 33, 47, 48, 50, 52, 53, 55, 60],
+      "centroid": {
+        "lat": 12.284367516666665,
+        "lng": 109.17848155000001
+      },
+      "display_radius_m": 50.0,
+      "impact_radius_m": 100.0,
+      "avg_radius_m": 2.31,
+      "density": 2291.83,
+      "severity": "high",
+      "cluster_type": "compact",
+      "bbox": {
+        "xmin": 109.1784592,
+        "ymin": 12.284340999999989,
+        "xmax": 109.1785133,
+        "ymax": 12.284395099999996
+      },
+      "polygon": [
+        [109.17846169999999, 12.284340999999989],
+        [109.1784842, 12.2843452],
+        [109.1785133, 12.284392199999983],
+        [109.1784592, 12.284395099999996],
+        [109.17846169999999, 12.284340999999989]
+      ],
+      "geometry": {
+        "rings": [[[...]]],
+        "spatialReference": {"wkid": 4326}
+      }
+    },
+    ...
+  ],
+  "data": [
+    {
+      "OBJECTID": 5,
+      "longitude": 109.1784719,
+      "latitude": 12.2843593,
+      "Cluster_ID": 0,
+      "Is_Core_Point": 1
+    },
+    ...
+  ]
+}
+
+PHỤ LỤC B: HƯỚNG DẪN FRONTEND SỬ DỤNG
+
+Bước 1: Lấy dữ liệu từ API
+---------------------------
+Future<void> fetchClusters() async {
+  final response = await http.get(
+    Uri.parse('http://your-api.com/api/cluster'),
+  );
+  
+  if (response.statusCode == 200) {
+    final data = jsonDecode(response.body);
+    final clusters = data['clusters'] as List;
+    final incidents = data['data'] as List;
+    
+    // Vẽ clusters trên map
+    _drawClusters(clusters);
+    
+    // Hiển thị danh sách incidents
+    _showIncidents(incidents);
+  }
+}
+
+Bước 2: Vẽ vùng đệm hình tròn (Display Radius)
+-----------------------------------------------
+Mỗi cluster được vẽ dưới dạng vùng đệm hình tròn geodesic bằng hàm
+GeometryEngine.bufferGeodetic() của ArcGIS Maps SDK for Flutter.
+
+Tham số quan trọng: maxDeviation
+  - maxDeviation: 0.01 → vẽ hình tròn mượt (nhiều đỉnh xấp xỉ đường tròn)
+  - maxDeviation: 64.0 → vẽ hình đa giác thô (ít đỉnh, trông như bát giác)
+  → Hệ thống sử dụng 0.01 để vùng đệm hiển thị đẹp, tròn.
+
+void _drawClusters(List clusters) {
+  for (final cluster in clusters) {
+    final center = ArcGISPoint(
+      x: cluster['centroid']['lng'],
+      y: cluster['centroid']['lat'],
+      spatialReference: SpatialReference(wkid: 4326),
+    );
+    
+    // Vẽ vùng đệm hình tròn với display_radius_m
+    final circle = GeometryEngine.bufferGeodetic(
+      geometry: center,
+      distance: cluster['display_radius_m'],  // min 50m
+      distanceUnit: LinearUnit.meters,
+      maxDeviation: 0.01,     // 0.01 = tròn mượt, 64.0 = đa giác thô
+      curveType: GeodeticCurveType.geodesic,
+    );
+    
+    // Màu theo severity (xem bảng severity bên dưới)
+    final color = _getColor(cluster['severity']);
+    
+    final symbol = SimpleFillSymbol(
+      color: color.withOpacity(0.25),   // nền trong suốt 25%
+      outline: SimpleLineSymbol(color: color, width: 2),
+    );
+    
+    graphicsOverlay.graphics.add(
+      Graphic(geometry: circle, symbol: symbol)
+    );
+    
+    // Badge: chấm tròn + số incidents ở trung tâm
+    _drawBadge(center, cluster['incident_count'], color);
+  }
+}
+
+Bước 3: Vẽ Polygon cho từng incident (Routing)
+-----------------------------------------------
+Future<void> _calculateRoute() async {
+  final params = await routeTask.createDefaultParameters();
+  params.setStops([startPoint, endPoint]);
+  
+  // Tạo barriers từng incident (25m buffer)
+  final barriers = <Polygon>[];
+  
+  for (final incident in incidents) {
+    if (incident['cluster_id'] != -1) {  // Chỉ incidents trong clusters
+      final point = ArcGISPoint(
+        x: incident['longitude'],
+        y: incident['latitude'],
+        spatialReference: SpatialReference(wkid: 4326),
+      );
+      
+      // Buffer 25m mỗi incident
+      final buffer = GeometryEngine.bufferGeodetic(
+        geometry: point,
+        distance: 25.0,  // 25m per incident
+        distanceUnit: LinearUnit.meters,
+      ) as Polygon;
+      
+      barriers.add(buffer);
+    }
+  }
+  
+  params.setPolygonBarriers(barriers);
+  
+  final result = await routeTask.solveRoute(params);
+  return result.routes.first;
+}
+
+PHỤ LỤC C: HÌNH ẢNH MINH HỌA (DỮ LIỆU THỰC TẾ)
+
+Tất cả hình dưới đây được tạo từ dữ liệu thực tế (n=66 điểm, longitude/latitude)
+lấy từ ArcGIS Feature Service. Script tạo hình: app/tests/generate_report_figures.py
+
+--------------------------------------------------------------------------------
+Hình C.1 | File: outputs/hinh1_dbscan_scatter.png
+Tên chính thức trong báo cáo:
+  "Hình 1. Biểu đồ phân tán thể hiện các cụm dữ liệu được phát hiện
+   bởi thuật toán DBSCAN (n=66, số cụm=7, Silhouette=0.9290)"
+
+Nội dung:
+  - Trục X: Kinh độ (Longitude) ~109.1° – 109.2°
+  - Trục Y: Vĩ độ  (Latitude)   ~11.9° – 12.3°
+  - Màu sắc: Mỗi cụm một màu riêng (tab10 palette)
+  - ● To, đậm  : Core points (điểm lõi, Is_Core_Point=True)
+  - ● Nhỏ, nhạt: Border points (điểm biên)
+  - × Xám      : Noise points (nhiễu, Cluster_ID=-1)
+  - Label C0–C6: Centroid của mỗi cụm
+
+Dùng ở mục: 6.2 Kết quả clustering, 6.4 Phân tích kết quả
+
+--------------------------------------------------------------------------------
+Hình C.2 | File: outputs/hinh2_kdistance_graph.png
+Tên chính thức trong báo cáo:
+  "Hình 2. Đồ thị k-distance (k=2) để xác định tham số Epsilon (ε)
+   tối ưu cho thuật toán DBSCAN"
+
+Nội dung:
+  - Trục X: STT điểm dữ liệu (sắp xếp tăng dần theo k-distance)
+  - Trục Y: Khoảng cách đến điểm láng giềng thứ k (đơn vị: độ)
+  - Đường xanh  : k-distance của từng điểm
+  - Đường đỏ đứt: Giá trị eps được chọn (percentile 70% = 0.00002)
+  - Điểm uốn trên đồ thị → eps tối ưu
+
+Lý thuyết: Khi eps tại "điểm uốn" (elbow point), các điểm trong
+cùng một cluster nằm trong bán kính ε, điểm nhiễu nằm ngoài.
+[Trích dẫn: GeeksforGeeks, 2026]
+
+Dùng ở mục: 4.2 Hàm auto_tune_eps(), 2.1 Khái niệm cơ bản
+
+--------------------------------------------------------------------------------
+Hình C.3 | File: outputs/hinh3_cluster_detail.png
+Tên chính thức trong báo cáo:
+  "Hình 3. Chi tiết từng cụm: Convex Hull Polygon, Centroid và
+   Display Radius trên dữ liệu thực tế"
+
+Nội dung (7 subplot, mỗi subplot = 1 cluster):
+  - ★ Trắng viền màu    : Centroid (trung tâm cụm)
+  - Đường liền          : Convex Hull Polygon (ranh giới cụm)
+  - Vùng tô nhạt        : Diện tích bao phủ bởi Convex Hull
+  - Đường đứt tròn      : Display Radius (r_d) dùng để vẽ Circle
+  - Tiêu đề mỗi subplot : Cluster ID, Severity, Density, Type
+
+Bảng C.3.1: Thông số từng cụm trong Hình 3
+-------------------------------------------------------------------
+| Cluster | Incidents | Severity | Density(/km²) | Cluster Type |
+|---------|-----------|----------|---------------|--------------|
+|    0    |    18     |   high   |   2291.83     |   compact    |
+|    1    |    10     |   high   |   1273.24     |   compact    |
+|    2    |     4     |   low    |    509.30     |   compact    |
+|    3    |     5     |   medium |    636.62     |   compact    |
+|    4    |     3     |   low    |    381.97     |   compact    |
+|    5    |     4     |   low    |    509.30     |   compact    |
+|    6    |     3     |   low    |    381.97     |   compact    |
+-------------------------------------------------------------------
+
+Dùng ở mục: 6.3 Chi tiết các cluster, 5.2 create_cluster_polygons()
+
+--------------------------------------------------------------------------------
+Hình C.4 | File: outputs/hinh4_dashboard.png
+Tên chính thức trong báo cáo:
+  "Hình 4. Dashboard tổng hợp kết quả phân cụm DBSCAN
+   trên dữ liệu sự cố giao thông thực tế"
+
+Nội dung (4 biểu đồ con):
+  (A) Phân bố không gian: Scatter overview tất cả cụm + noise
+  (B) Biểu đồ cột: Số lượng incident theo từng cụm, màu theo severity
+  (C) Biểu đồ ngang: Mật độ (incidents/km²) theo từng cụm
+  (D) Biểu đồ tròn: Phân phối điểm dữ liệu (% thuộc mỗi cụm và noise)
+
+Dùng ở mục: 6. Kết quả thực nghiệm (hình tổng hợp cho toàn chương)
+
+--------------------------------------------------------------------------------
+GHI CHÚ TRÍCH DẪN HÌNH ẢNH:
+
+  Tất cả hình được tạo tự động từ dữ liệu thực tế bằng script Python:
+    app/tests/generate_report_figures.py
+
+  Dữ liệu nguồn:
+    - ArcGIS Feature Service (xem .env)
+    - 66 records, gồm longitude và latitude (WGS84, WKID: 4326)
+    - Thời điểm chạy: Tháng 6, 2026
+
+  Thư viện sử dụng:
+    - matplotlib 3.x (visualization)
+    - scikit-learn (DBSCAN algorithm)
+    - scipy (ConvexHull, distance_matrix)
+    - numpy, pandas (data processing)
+
+PHỤ LỤC D: CODE FRONTEND CHI TIẾT (Flutter - ClusterOverlayController)
+
+// File: lib/core/common/map/overlays/cluster_overlay_controller.dart
+// Sử dụng ArcGIS Maps SDK for Flutter
+
+class ClusterOverlayController {
+  final GraphicsOverlay overlay;
+
+  ClusterOverlayController({required this.overlay});
+
+  // Render toàn bộ danh sách cluster lên map
+  Future<void> renderClusters(List<ClusterHotspot> clusters) async {
+    overlay.graphics.clear();
+
+    for (final cluster in clusters) {
+      _drawHotspotCircle(cluster);   // Vùng đệm hình tròn (nằm dưới)
+      _drawBadge(cluster);           // Badge số incidents (nằm trên)
+    }
+  }
+
+  // Vẽ vùng đệm hình tròn geodesic tại centroid của cluster
+  void _drawHotspotCircle(ClusterHotspot cluster) {
+    final center = ArcGISPoint(
+      x: cluster.centerLng,
+      y: cluster.centerLat,
+      spatialReference: SpatialReference.wgs84,
+    );
+
+    // bufferGeodetic: tạo vùng đệm chính xác trên bề mặt cầu
+    final circle = GeometryEngine.bufferGeodetic(
+      geometry: center,
+      distance: cluster.displayRadiusM,   // min 50m từ backend
+      distanceUnit: LinearUnit(unitId: LinearUnitId.meters),
+      maxDeviation: 0.01,   // 0.01 = tròn mượt, 64.0 = đa giác thô
+      curveType: GeodeticCurveType.geodesic,
+    );
+
+    final graphic = Graphic(
+      geometry: circle,
+      symbol: _createCircleSymbol(cluster),
+      attributes: {
+        'cluster_id': cluster.clusterId,
+        'incident_count': cluster.incidentCount,
+        'severity': cluster.severity,
+        'cluster_type': cluster.clusterType,
+        'display_radius_m': cluster.displayRadiusM,
+        'impact_radius_m': cluster.impactRadiusM,
+        'density': cluster.density,
+      },
+    );
+
+    graphic.zIndex = 10;  // Vùng tròn nằm dưới cùng
+    overlay.graphics.add(graphic);
+  }
+
+  // Vẽ badge: chấm tròn màu + số incidents ở trung tâm
+  void _drawBadge(ClusterHotspot cluster) {
+    final center = ArcGISPoint(
+      x: cluster.centerLng,
+      y: cluster.centerLat,
+      spatialReference: SpatialReference.wgs84,
+    );
+
+    // Chấm tròn màu severity
+    final markerGraphic = Graphic(
+      geometry: center,
+      symbol: SimpleMarkerSymbol(
+        style: SimpleMarkerSymbolStyle.circle,
+        color: _getSeverityColor(cluster.severity),
+        size: 24,
+      ),
+    );
+    markerGraphic.zIndex = 100;
+    overlay.graphics.add(markerGraphic);
+
+    // Số incidents màu trắng
+    final textGraphic = Graphic(
+      geometry: center,
+      symbol: TextSymbol(
+        text: cluster.incidentCount.toString(),
+        color: Colors.white,
+        size: 12,
+      ),
+    );
+    textGraphic.zIndex = 101;
+    overlay.graphics.add(textGraphic);
+  }
+
+  // Tạo symbol cho vùng tròn theo severity
+  SimpleFillSymbol _createCircleSymbol(ClusterHotspot cluster) {
+    final color = _getSeverityColor(cluster.severity);
+    return SimpleFillSymbol(
+      style: SimpleFillSymbolStyle.solid,
+      color: color.withValues(alpha: 0.25),    // nền trong suốt 25%
+      outline: SimpleLineSymbol(
+        style: SimpleLineSymbolStyle.solid,
+        color: color,
+        width: 2,
+      ),
+    );
+  }
+
+  // Màu theo severity (xem Bảng 5.1)
+  Color _getSeverityColor(String severity) {
+    switch (severity.toLowerCase()) {
+      case 'high':    return Colors.red;
+      case 'medium':  return Colors.orange;
+      case 'low':     return Colors.amber;
+      default:        return Colors.grey;
+    }
+  }
+}
+
+Bảng D.1: Thứ tự z-index các lớp đồ họa trên bản đồ
+-------------------------------------------------------
+| zIndex | Lớp                          | Mô tả                        |
+|--------|------------------------------|------------------------------|
+|   10   | Vùng đệm hình tròn           | bufferGeodetic của cluster   |
+|   100  | Badge chấm tròn severity     | SimpleMarkerSymbol           |
+|   101  | Số incidents                 | TextSymbol màu trắng         |
+| 200+   | Icon điểm báo cáo            | IncidentOverlayController    |
+-------------------------------------------------------
+
+Ghi chú:
+- Vùng đệm hình tròn nằm DƯỚI các điểm báo cáo (zIndex thấp hơn)
+- displayRadiusM (min 50m) dùng cho visualization, KHÔNG dùng cho routing
+- impactRadiusM chỉ tham khảo, không vẽ lên map
+
+================================================================================
+                          HẾT PHỤ LỤC
+================================================================================
